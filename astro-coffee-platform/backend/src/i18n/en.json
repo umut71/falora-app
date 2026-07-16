@@ -1,0 +1,18 @@
+{
+  "auth": {
+    "signup_success": "Account created successfully.",
+    "login_success": "Logged in successfully.",
+    "invalid_credentials": "Invalid email or password.",
+    "email_in_use": "This email is already registered."
+  },
+  "fortune": {
+    "uploaded": "Image uploaded, your fortune is being prepared.",
+    "no_credits": "You don't have enough credits for a new reading.",
+    "nsfw_rejected": "This image could not be processed. Please upload an appropriate coffee cup photo.",
+    "disclaimer": "This reading is for entertainment purposes only."
+  },
+  "subscription": {
+    "purchase_success": "Subscription activated successfully.",
+    "invalid_tier": "Invalid subscription tier selected."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Astro & Coffee Fortune",
+    "slug": "astro-coffee-fortune",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#4c1d95"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.astrocoffee.app"
+    },
+    "android": {
+      "package": "com.astrocoffee.app",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE"
+      ]
+    },
+    "extra": {
+      "apiBaseUrl": "http://192.168.2.147:4000/api"
+    },
+    "plugins": [
+      "expo-audio",
+      "expo-asset",
+      "expo-localization"
+    ]
+  }
+}

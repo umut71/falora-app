@@ -1,0 +1,56 @@
+services:
+  - type: web
+    name: astro-coffee-backend
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: astro-coffee-platform/backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: MOCK_MODE
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: ADMIN_BOOTSTRAP_EMAIL
+        sync: false
+      - key: ADMIN_BOOTSTRAP_PASSWORD
+        sync: false
+      - key: ABACUS_API_KEY
+        sync: false
+      - key: ABACUS_BASE_URL
+        sync: false
+      - key: GOOGLE_VISION_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: fortune-images
+      - key: TTS_PROVIDER
+        value: mock
+      - key: CORS_ORIGINS
+        sync: false
+
+# No separate worker service is defined: BullMQ/Redis is optional (see
+# backend/src/jobs/queues.js). Without REDIS_URL set above, the web service
+# processes fortune/horoscope jobs inline, which is sufficient for MVP
+# traffic and avoids paying for a second Render service. If you later need a
+# dedicated worker (high volume, want the API to stay responsive under
+# heavy image-processing load), add a Redis instance + a second `type:
+# worker` service here running `node src/jobs/standaloneWorker.js` (create
+# that entrypoint) with the same env vars.

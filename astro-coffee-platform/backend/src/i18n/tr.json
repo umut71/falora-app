@@ -1,0 +1,18 @@
+{
+  "auth": {
+    "signup_success": "Hesap başarıyla oluşturuldu.",
+    "login_success": "Giriş başarılı.",
+    "invalid_credentials": "E-posta veya şifre hatalı.",
+    "email_in_use": "Bu e-posta adresi zaten kayıtlı."
+  },
+  "fortune": {
+    "uploaded": "Görsel yüklendi, falınız hazırlanıyor.",
+    "no_credits": "Yeni bir fal için yeterli krediniz yok.",
+    "nsfw_rejected": "Bu görsel işlenemedi. Lütfen uygun bir kahve fincanı fotoğrafı yükleyin.",
+    "disclaimer": "Bu yorum eğlence amaçlıdır."
+  },
+  "subscription": {
+    "purchase_success": "Abonelik başarıyla etkinleştirildi.",
+    "invalid_tier": "Geçersiz abonelik paketi seçildi."
+  }
+}

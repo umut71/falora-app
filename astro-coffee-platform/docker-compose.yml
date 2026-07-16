@@ -1,0 +1,48 @@
+version: "3.9"
+
+# Local development stack only. Sample credentials below are NOT secrets —
+# they only exist inside your local Docker network. Production uses Supabase
+# (managed Postgres/storage) + Render (backend), see SUPABASE_SETUP.md /
+# DEPLOY_RENDER.md. Redis is optional app-wide; it is included here for
+# convenience so BullMQ-based background processing can be exercised
+# locally, but the backend also runs correctly with this service removed
+# (it falls back to inline job processing automatically).
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: astro_coffee
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  # Optional — most contributors will instead run `npm run dev` directly
+  # inside backend/ for faster iteration (hot reload via nodemon). This
+  # service is provided so `docker compose up -d` alone can serve the full
+  # API without installing Node locally.
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/astro_coffee
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres
+      - redis
+
+volumes:
+  pgdata:

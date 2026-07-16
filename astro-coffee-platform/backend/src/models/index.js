@@ -1,0 +1,28 @@
+'use strict';
+
+const { sequelize } = require('../config/database');
+const User = require('./user.model');
+const Subscription = require('./subscription.model');
+const CreditTransaction = require('./creditTransaction.model');
+const Horoscope = require('./horoscope.model');
+const Fortune = require('./fortune.model');
+const PricingTable = require('./pricingTable.model');
+
+User.hasMany(Subscription, { foreignKey: 'user_id' });
+Subscription.belongsTo(User, { foreignKey: 'user_id' });
+
+User.hasMany(CreditTransaction, { foreignKey: 'user_id' });
+CreditTransaction.belongsTo(User, { foreignKey: 'user_id' });
+
+User.hasMany(Fortune, { foreignKey: 'user_id' });
+Fortune.belongsTo(User, { foreignKey: 'user_id' });
+
+module.exports = {
+  sequelize,
+  User,
+  Subscription,
+  CreditTransaction,
+  Horoscope,
+  Fortune,
+  PricingTable,
+};
