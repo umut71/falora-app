@@ -89,6 +89,10 @@ export default function StarMapScreen() {
         birth_time: normalizedTime,
         birth_time_known: !timeUnknown,
         birth_place: birthPlace,
+        // Mobil uygulamanın arayüzü şu an sabit Türkçe olduğundan, kullanıcının
+        // hesabındaki dil tercihi eksik/eski olsa bile yorum her zaman Türkçe
+        // üretilsin diye burada açıkça belirtiyoruz.
+        language: 'tr',
       });
       setResult(res.data.data.star_chart);
     } catch (err) {
