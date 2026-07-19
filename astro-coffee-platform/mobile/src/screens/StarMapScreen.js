@@ -13,6 +13,43 @@ const SIGN_TR = {
   sagittarius: 'Yay', capricorn: 'Oğlak', aquarius: 'Kova', pisces: 'Balık',
 };
 
+// Kullanıcının farklı formatlarda girdiği tarihi backend'in beklediği
+// kesin "YYYY-MM-DD" formatına çevirir. Örn: "15.06.1995", "15/6/1995",
+// "1995-6-5" gibi yaygın varyasyonları normalize eder.
+function normalizeBirthDate(input) {
+  const s = (input || '').trim().replace(/[.\/]/g, '-');
+  const parts = s.split('-').map((p) => p.trim());
+  if (parts.length !== 3) return null;
+  let [a, b, c] = parts;
+  let year, month, day;
+  if (a.length === 4) {
+    year = a; month = b; day = c;
+  } else if (c.length === 4) {
+    year = c; month = b; day = a; // GG-AA-YYYY girilmiş olabilir
+  } else {
+    return null;
+  }
+  month = month.padStart(2, '0');
+  day = day.padStart(2, '0');
+  if (!/^\d{4}$/.test(year) || !/^\d{2}$/.test(month) || !/^\d{2}$/.test(day)) return null;
+  if (Number(month) < 1 || Number(month) > 12 || Number(day) < 1 || Number(day) > 31) return null;
+  return `${year}-${month}-${day}`;
+}
+
+// Kullanıcının girdiği saati backend'in beklediği kesin "HH:MM" formatına çevirir.
+// Örn: "9:30", "14.30", "09.5" gibi varyasyonları normalize eder.
+function normalizeBirthTime(input) {
+  const s = (input || '').trim().replace(/\./g, ':');
+  const parts = s.split(':').map((p) => p.trim());
+  if (parts.length !== 2) return null;
+  let [h, m] = parts;
+  h = h.padStart(2, '0');
+  m = m.padStart(2, '0');
+  if (!/^\d{2}$/.test(h) || !/^\d{2}$/.test(m)) return null;
+  if (Number(h) > 23 || Number(m) > 59) return null;
+  return `${h}:${m}`;
+}
+
 export default function StarMapScreen() {
   const [subjectName, setSubjectName] = useState('');
   const [relation, setRelation] = useState('SELF');
@@ -31,20 +68,33 @@ export default function StarMapScreen() {
       return;
     }
 
+    const normalizedDate = normalizeBirthDate(birthDate);
+    if (!normalizedDate) {
+      setError('Doğum tarihini "YYYY-AA-GG" formatında gir (örn. 1995-06-15).');
+      return;
+    }
+    const normalizedTime = timeUnknown ? '12:00' : normalizeBirthTime(birthTime);
+    if (!normalizedTime) {
+      setError('Doğum saatini "SS:DD" formatında gir (örn. 14:30).');
+      return;
+    }
+
     setLoading(true);
     setResult(null);
     try {
       const res = await apiClient.post('/star-map', {
         subject_name: subjectName,
         relation,
-        birth_date: birthDate,
-        birth_time: timeUnknown ? '12:00' : birthTime,
+        birth_date: normalizedDate,
+        birth_time: normalizedTime,
         birth_time_known: !timeUnknown,
         birth_place: birthPlace,
       });
       setResult(res.data.data.star_chart);
     } catch (err) {
-      setError(err.response?.data?.message || 'Yıldız haritası oluşturulamadı.');
+      const data = err.response?.data;
+      const detailMsg = Array.isArray(data?.details) ? data.details.join(' ') : '';
+      setError([data?.message, detailMsg].filter(Boolean).join(' — ') || 'Yıldız haritası oluşturulamadı.');
     } finally {
       setLoading(false);
     }

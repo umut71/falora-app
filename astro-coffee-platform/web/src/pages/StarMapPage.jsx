@@ -39,7 +39,9 @@ export default function StarMapPage() {
       });
       setResult(res.data.data.star_chart);
     } catch (err) {
-      setError(err.response?.data?.message || 'Yıldız haritası oluşturulamadı.');
+      const data = err.response?.data;
+      const detailMsg = Array.isArray(data?.details) ? data.details.join(' ') : '';
+      setError([data?.message, detailMsg].filter(Boolean).join(' — ') || 'Yıldız haritası oluşturulamadı.');
     } finally {
       setLoading(false);
     }
@@ -79,14 +81,16 @@ export default function StarMapPage() {
           onChange={(e) => setSubjectName(e.target.value)}
         />
         <input
+          type="date"
           className="w-full border border-gold-500/30 bg-mystic-950/60 text-gold-100 rounded px-3 py-2"
-          placeholder="Doğum tarihi (YYYY-AA-GG, örn. 1995-06-15)"
+          placeholder="Doğum tarihi"
           value={birthDate}
           onChange={(e) => setBirthDate(e.target.value)}
         />
         <input
+          type="time"
           className="w-full border border-gold-500/30 bg-mystic-950/60 text-gold-100 rounded px-3 py-2 disabled:opacity-40"
-          placeholder="Doğum saati (SS:DD, örn. 14:30)"
+          placeholder="Doğum saati"
           value={birthTime}
           onChange={(e) => setBirthTime(e.target.value)}
           disabled={timeUnknown}
