@@ -48,4 +48,33 @@ function buildCoffeeFortunePrompt(visionJson, language, userQuestion) {
   ];
 }
 
-module.exports = { buildHoroscopePrompt, buildCoffeeFortunePrompt };
+// Prompt for a natal/star-map interpretation, grounded in real, locally
+// computed planetary positions (sun/moon/ascendant/planets/houses) so the
+// LLM only writes the narrative — it never invents astronomical positions.
+function buildNatalChartPrompt(chartData, language, subjectName) {
+  const langName = LANGUAGE_NAMES[language] || 'English';
+  const chartSummary = JSON.stringify(chartData);
+
+  return [
+    {
+      role: 'system',
+      content:
+        'You are a warm, insightful astrologer writing a personalized natal chart (star map) reading. ' +
+        'You are given real, precomputed astronomical data (sun sign, moon sign, ascendant, planet positions, ' +
+        'house cusps) — treat these as ground truth and never contradict or recompute them. ' +
+        'Keep the tone positive, tasteful and mystical. Never give medical, legal, or financial advice, and ' +
+        'never make definitive claims about death or serious illness. This is entertainment only.',
+    },
+    {
+      role: 'user',
+      content:
+        `Here is the precomputed natal chart data for "${subjectName}": ${chartSummary}. ` +
+        `Write a natal chart / star map reading in ${langName}, 220-320 words. Structure it with short ` +
+        'sections covering: personality (sun sign), inner emotional world (moon sign), outward first ' +
+        'impression (ascendant/rising sign), and one or two notable planet placements. Address the person ' +
+        'directly in second person ("you").',
+    },
+  ];
+}
+
+module.exports = { buildHoroscopePrompt, buildCoffeeFortunePrompt, buildNatalChartPrompt };

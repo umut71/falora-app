@@ -14,5 +14,12 @@
   "subscription": {
     "purchase_success": "Subscription activated successfully.",
     "invalid_tier": "Invalid subscription tier selected."
+  },
+  "star_map": {
+    "created": "Your star map is ready.",
+    "no_credits": "You don't have enough credits for a new star map.",
+    "geocode_failed": "The birth place could not be found. Please check the city/country name.",
+    "not_found": "Star map not found.",
+    "disclaimer": "This reading is for entertainment purposes only."
   }
 }

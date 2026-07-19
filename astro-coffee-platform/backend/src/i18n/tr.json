@@ -14,5 +14,12 @@
   "subscription": {
     "purchase_success": "Abonelik başarıyla etkinleştirildi.",
     "invalid_tier": "Geçersiz abonelik paketi seçildi."
+  },
+  "star_map": {
+    "created": "Yıldız haritanız hazır.",
+    "no_credits": "Yeni bir yıldız haritası için yeterli krediniz yok.",
+    "geocode_failed": "Doğum yeri bulunamadı. Lütfen şehir/ülke adını kontrol edin.",
+    "not_found": "Yıldız haritası bulunamadı.",
+    "disclaimer": "Bu yorum yalnızca eğlence amaçlıdır."
   }
 }

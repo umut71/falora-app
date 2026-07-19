@@ -7,6 +7,7 @@ const horoscopeRoutes = require('./horoscope.routes');
 const fortuneRoutes = require('./fortune.routes');
 const pricingRoutes = require('./pricing.routes');
 const adminRoutes = require('./admin.routes');
+const starMapRoutes = require('./starMap.routes');
 
 const router = express.Router();
 
@@ -16,5 +17,6 @@ router.use('/horoscopes', horoscopeRoutes);
 router.use('/fortunes', fortuneRoutes);
 router.use('/pricing', pricingRoutes);
 router.use('/admin', adminRoutes);
+router.use('/star-map', starMapRoutes);
 
 module.exports = router;

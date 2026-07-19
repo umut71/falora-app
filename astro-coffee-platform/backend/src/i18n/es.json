@@ -14,5 +14,12 @@
   "subscription": {
     "purchase_success": "Suscripción activada correctamente.",
     "invalid_tier": "Nivel de suscripción seleccionado no válido."
+  },
+  "star_map": {
+    "created": "Tu mapa estelar está listo.",
+    "no_credits": "No tienes suficientes créditos para un nuevo mapa estelar.",
+    "geocode_failed": "No se pudo encontrar el lugar de nacimiento. Verifica el nombre de la ciudad/país.",
+    "not_found": "Mapa estelar no encontrado.",
+    "disclaimer": "Esta lectura es solo con fines de entretenimiento."
   }
 }
