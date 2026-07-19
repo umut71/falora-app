@@ -119,6 +119,42 @@ module.exports = {
     origins: (process.env.CORS_ORIGINS || '').split(',').filter(Boolean),
   },
 
+  // Central, multi-provider payment configuration. Every secret is read
+  // strictly from environment variables — never hard-coded, never logged.
+  // A provider is only "enabled" (real sandbox calls) when its secret keys
+  // are actually present; otherwise it silently falls back to a local mock
+  // simulation so the checkout flow still works end-to-end in dev/CI.
+  payments: {
+    frontendUrl: process.env.FRONTEND_URL || process.env.APP_BASE_URL || 'http://localhost:5173',
+    iyzico: {
+      apiKey: process.env.IYZICO_API_KEY || '',
+      secretKey: process.env.IYZICO_SECRET_KEY || '',
+      baseUrl: process.env.IYZICO_BASE_URL || 'https://sandbox-api.iyzipay.com',
+      get enabled() {
+        return Boolean(this.apiKey && this.secretKey);
+      },
+    },
+    stripe: {
+      secretKey: process.env.STRIPE_SECRET_KEY || '',
+      publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || '',
+      webhookSecret: process.env.STRIPE_WEBHOOK_SECRET || '',
+      get enabled() {
+        return Boolean(this.secretKey);
+      },
+    },
+    googlePlay: {
+      packageName: process.env.GOOGLE_PLAY_PACKAGE_NAME || '',
+      // Path to a service-account JSON file OR the raw JSON string. Left
+      // unset in every environment today — no real Play Console credentials
+      // exist yet, so this provider only ever reaches an "architecture only"
+      // placeholder path (see services/payments/googlePlay.service.js).
+      serviceAccountJson: process.env.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON || '',
+      get enabled() {
+        return Boolean(this.packageName && this.serviceAccountJson);
+      },
+    },
+  },
+
   supportedLanguages: SUPPORTED_LANGUAGES,
 
   tiers: {

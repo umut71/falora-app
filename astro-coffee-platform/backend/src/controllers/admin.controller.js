@@ -1,8 +1,9 @@
 'use strict';
 
+const { Op } = require('sequelize');
 const asyncHandler = require('../utils/asyncHandler');
 const ApiError = require('../utils/ApiError');
-const { User, Fortune, CreditTransaction } = require('../models');
+const { User, Fortune, CreditTransaction, Payment, sequelize } = require('../models');
 const { addCredit, decrementCredit } = require('../services/credit.service');
 const { fortuneQueue, queueEnabled } = require('../jobs/queues');
 const { processFortuneJob } = require('../jobs/fortune.worker');
@@ -117,6 +118,80 @@ const regenerateHoroscopes = asyncHandler(async (req, res) => {
   res.json({ success: true, message: 'Daily horoscope generation triggered' });
 });
 
+// GET /api/admin/revenue — unified revenue report across all payment
+// providers/currencies, with optional date range + provider/currency
+// filters. Only counts SUCCEEDED payments (verified, credited transactions).
+const getRevenueReport = asyncHandler(async (req, res) => {
+  const { from, to, provider, currency } = req.query;
+
+  const where = { status: 'SUCCEEDED' };
+  if (provider) where.provider = provider;
+  if (currency) where.currency = currency;
+  if (from || to) {
+    where.created_at = {};
+    if (from) where.created_at[Op.gte] = new Date(from);
+    if (to) where.created_at[Op.lte] = new Date(to);
+  }
+
+  const [totals, byProvider, byCurrency, byPackage] = await Promise.all([
+    Payment.findOne({
+      where,
+      attributes: [
+        [sequelize.fn('COUNT', sequelize.col('id')), 'count'],
+        [sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('amount_gross')), 0), 'gross'],
+        [sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('amount_net')), 0), 'net'],
+        [sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('commission_amount')), 0), 'commission'],
+        [sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('tax_amount')), 0), 'tax'],
+        [sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('credits_granted')), 0), 'credits_sold'],
+      ],
+      raw: true,
+    }),
+    Payment.findAll({
+      where,
+      attributes: [
+        'provider',
+        [sequelize.fn('COUNT', sequelize.col('id')), 'count'],
+        [sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('amount_gross')), 0), 'gross'],
+        [sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('amount_net')), 0), 'net'],
+      ],
+      group: ['provider'],
+      raw: true,
+    }),
+    Payment.findAll({
+      where,
+      attributes: [
+        'currency',
+        [sequelize.fn('COUNT', sequelize.col('id')), 'count'],
+        [sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('amount_gross')), 0), 'gross'],
+        [sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('amount_net')), 0), 'net'],
+      ],
+      group: ['currency'],
+      raw: true,
+    }),
+    Payment.findAll({
+      where,
+      attributes: [
+        'package_code',
+        [sequelize.fn('COUNT', sequelize.col('id')), 'count'],
+        [sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('amount_gross')), 0), 'gross'],
+      ],
+      group: ['package_code'],
+      raw: true,
+    }),
+  ]);
+
+  res.json({
+    success: true,
+    data: {
+      filters: { from: from || null, to: to || null, provider: provider || null, currency: currency || null },
+      totals,
+      byProvider,
+      byCurrency,
+      byPackage,
+    },
+  });
+});
+
 // GET /api/admin/stats — high-level usage metrics for a quick dashboard.
 const getStats = asyncHandler(async (req, res) => {
   const [totalUsers, totalFortunes, byTier, byStatus] = await Promise.all([
@@ -157,4 +232,5 @@ module.exports = {
   regenerateFortune,
   regenerateHoroscopes,
   getStats,
+  getRevenueReport,
 };

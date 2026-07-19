@@ -8,6 +8,7 @@ const fortuneRoutes = require('./fortune.routes');
 const pricingRoutes = require('./pricing.routes');
 const adminRoutes = require('./admin.routes');
 const starMapRoutes = require('./starMap.routes');
+const paymentRoutes = require('./payment.routes');
 
 const router = express.Router();
 
@@ -18,5 +19,6 @@ router.use('/fortunes', fortuneRoutes);
 router.use('/pricing', pricingRoutes);
 router.use('/admin', adminRoutes);
 router.use('/star-map', starMapRoutes);
+router.use('/payments', paymentRoutes);
 
 module.exports = router;

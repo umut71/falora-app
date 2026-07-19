@@ -14,4 +14,11 @@ const regenerateFortuneSchema = Joi.object({
   fortune_id: Joi.string().uuid().required(),
 });
 
-module.exports = { adjustCreditsSchema, regenerateFortuneSchema };
+const revenueQuerySchema = Joi.object({
+  from: Joi.string().isoDate().allow('', null),
+  to: Joi.string().isoDate().allow('', null),
+  provider: Joi.string().valid('IYZICO', 'STRIPE', 'GOOGLE_PLAY').allow('', null),
+  currency: Joi.string().length(3).uppercase().allow('', null),
+});
+
+module.exports = { adjustCreditsSchema, regenerateFortuneSchema, revenueQuerySchema };

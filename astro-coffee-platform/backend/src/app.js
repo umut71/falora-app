@@ -22,7 +22,17 @@ app.use(
   })
 );
 app.use(compression());
-app.use(express.json({ limit: '2mb' }));
+// Capture the raw request body alongside the parsed JSON body. Stripe (and
+// most webhook signature schemes) require the exact, unmodified byte stream
+// to verify a signature — re-serializing the parsed JSON would not match.
+app.use(
+  express.json({
+    limit: '2mb',
+    verify: (req, res, buf) => {
+      req.rawBody = buf;
+    },
+  })
+);
 app.use(express.urlencoded({ extended: true }));
 
 // Lightweight request logging.
