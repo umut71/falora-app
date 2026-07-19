@@ -24,13 +24,32 @@ const PLANET_BODIES = {
 // violate the "no paid astrology API" constraint — it is only used to turn
 // a place name into coordinates + timezone for the astronomical calculation
 // that happens locally below.
-async function geocodePlace(placeName) {
+async function geocodeOnce(query) {
   const res = await axios.get('https://geocoding-api.open-meteo.com/v1/search', {
-    params: { name: placeName, count: 1, language: 'en', format: 'json' },
+    params: { name: query, count: 1, language: 'en', format: 'json' },
     timeout: 8000,
   });
+  return res.data?.results?.[0] || null;
+}
 
-  const result = res.data?.results?.[0];
+// Open-Meteo's search only matches on a single place-name token (no "City,
+// Country" combos), so we progressively try: the full string, then each
+// comma-separated segment from the most specific (first) to the least.
+async function geocodePlace(placeName) {
+  const candidates = [placeName.trim()];
+  placeName
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .forEach((part) => {
+      if (!candidates.includes(part)) candidates.push(part);
+    });
+
+  let result = null;
+  for (const candidate of candidates) {
+    result = await geocodeOnce(candidate);
+    if (result) break;
+  }
   if (!result) return null;
 
   return {
