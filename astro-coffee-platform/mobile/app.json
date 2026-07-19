@@ -23,7 +23,7 @@
       ]
     },
     "extra": {
-      "apiBaseUrl": "http://192.168.2.147:4000/api"
+      "apiBaseUrl": "https://astro-coffee-backend.onrender.com/api"
     },
     "plugins": [
       "expo-audio",
