@@ -17,8 +17,13 @@ export default function SignupScreen({ navigation }) {
     setError('');
     setLoading(true);
     try {
-      const { language, country } = detectDefaultLocale();
-      await signup({ email, password, display_name: displayName, language, country });
+      // Mobil uygulamanın arayüzü şu an tamamen Türkçe olduğundan (henüz gerçek
+      // çoklu dil desteği yok), üretilen tüm içeriklerin (burç, kahve falı,
+      // yıldız haritası) da her zaman Türkçe gelmesi için hesabın dilini
+      // cihaz diline bakmaksızın 'tr' olarak sabitliyoruz. Ülke tespiti sadece
+      // ödeme yönlendirmesi gibi yardımcı amaçlarla kullanılmaya devam eder.
+      const { country } = detectDefaultLocale();
+      await signup({ email, password, display_name: displayName, language: 'tr', country });
     } catch (err) {
       console.error('SIGNUP ERROR:', err.message, err.code, err.response?.status, err.response?.data);
       setError(

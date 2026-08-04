@@ -25,7 +25,7 @@ const getHoroscope = asyncHandler(async (req, res) => {
   });
 
   if (!record) {
-    throw ApiError.notFound('Horoscope not yet generated for today, please try again shortly.');
+    throw ApiError.notFound('Bugünün burç yorumu henüz hazırlanmadı, lütfen kısa süre sonra tekrar deneyin.');
   }
 
   res.json({

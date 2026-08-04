@@ -13,27 +13,27 @@ class ApiError extends Error {
     return new ApiError(400, message, details);
   }
 
-  static unauthorized(message = 'Unauthorized') {
+  static unauthorized(message = 'Bu işlem için giriş yapmanız gerekiyor.') {
     return new ApiError(401, message);
   }
 
-  static forbidden(message = 'Forbidden') {
+  static forbidden(message = 'Bu işlem için yetkiniz bulunmuyor.') {
     return new ApiError(403, message);
   }
 
-  static notFound(message = 'Not found') {
+  static notFound(message = 'Aradığınız kayıt bulunamadı.') {
     return new ApiError(404, message);
   }
 
-  static conflict(message = 'Conflict') {
+  static conflict(message = 'Bu kayıt zaten mevcut.') {
     return new ApiError(409, message);
   }
 
-  static tooManyRequests(message = 'Too many requests') {
+  static tooManyRequests(message = 'Çok fazla istek gönderildi. Lütfen biraz bekleyip tekrar deneyin.') {
     return new ApiError(429, message);
   }
 
-  static internal(message = 'Internal server error') {
+  static internal(message = 'Sunucuda beklenmedik bir hata oluştu. Lütfen daha sonra tekrar deneyin.') {
     return new ApiError(500, message);
   }
 }

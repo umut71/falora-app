@@ -27,6 +27,9 @@ export default function HomeScreen({ navigation }) {
       <TouchableOpacity style={styles.secondaryButton} onPress={() => navigation.navigate('Subscription')}>
         <Text style={styles.secondaryButtonText}>Aboneliği Yönet</Text>
       </TouchableOpacity>
+      <TouchableOpacity style={styles.secondaryButton} onPress={() => navigation.navigate('Settings')}>
+        <Text style={styles.secondaryButtonText}>Ayarlar</Text>
+      </TouchableOpacity>
 
       <AdBanner user={user} />
 

@@ -19,7 +19,7 @@ const uploadFortune = asyncHandler(async (req, res) => {
   const language = req.body.language || user.language || 'en';
 
   if (!req.file) {
-    throw ApiError.badRequest('An image file is required (field name: "image")');
+    throw ApiError.badRequest('Bir kahve fincanı fotoğrafı yüklemeniz gerekiyor.');
   }
 
   if (user.subscription_tier === 'FREE') {
@@ -32,14 +32,16 @@ const uploadFortune = asyncHandler(async (req, res) => {
 
   const imageUrl = await uploadImage(req.file.buffer, req.file.mimetype);
 
+  const isFreeTier = user.subscription_tier === 'FREE';
   const fortune = await Fortune.create({
     user_id: user.id,
     image_url: imageUrl,
     status: FORTUNE_STATUS.PENDING,
     language,
+    credit_charged: !isFreeTier,
   });
 
-  if (user.subscription_tier === 'FREE') {
+  if (isFreeTier) {
     user.last_free_fortune_at = new Date();
     await user.save();
   } else {
@@ -52,6 +54,7 @@ const uploadFortune = asyncHandler(async (req, res) => {
     question: req.body.question || null,
     language,
     isPremiumUser: ['PREMIUM', 'VIP'].includes(user.subscription_tier),
+    creditCharged: !isFreeTier,
   };
 
   if (queueEnabled) {
@@ -78,7 +81,7 @@ const getFortune = asyncHandler(async (req, res) => {
   const fortune = await Fortune.findOne({
     where: { id: req.params.id, user_id: req.user.id },
   });
-  if (!fortune) throw ApiError.notFound('Fortune not found');
+  if (!fortune) throw ApiError.notFound('Fal kaydı bulunamadı.');
   res.json({ success: true, data: { fortune } });
 });
 
@@ -97,9 +100,9 @@ const requestTts = asyncHandler(async (req, res) => {
   const fortune = await Fortune.findOne({
     where: { id: req.params.id, user_id: req.user.id },
   });
-  if (!fortune) throw ApiError.notFound('Fortune not found');
+  if (!fortune) throw ApiError.notFound('Fal kaydı bulunamadı.');
   if (fortune.status !== FORTUNE_STATUS.COMPLETED) {
-    throw ApiError.badRequest('Fortune is not completed yet');
+    throw ApiError.badRequest('Falınız henüz hazırlanmadı, lütfen biraz bekleyin.');
   }
 
   const { synthesizeSpeech } = require('../services/tts/tts.service');

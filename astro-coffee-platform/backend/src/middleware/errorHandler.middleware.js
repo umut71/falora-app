@@ -9,7 +9,7 @@ function errorHandlerMiddleware(err, req, res, next) {
 
   if (!(error instanceof ApiError)) {
     const statusCode = error.statusCode || 500;
-    error = new ApiError(statusCode, error.message || 'Internal server error');
+    error = new ApiError(statusCode, error.message || 'Sunucuda beklenmedik bir hata oluştu. Lütfen daha sonra tekrar deneyin.');
   }
 
   if (error.statusCode >= 500) {

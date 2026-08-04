@@ -13,18 +13,27 @@ const { getLanguageForCountry } = require('../utils/languageMap');
 // Attaches req.locale = { language, country }.
 async function localizationMiddleware(req, res, next) {
   try {
+    // An explicit per-request override (query param or header) always wins,
+    // even for authenticated users — this lets a client whose UI is only
+    // available in one language (e.g. the current Turkish-only mobile app)
+    // force consistent content language regardless of what was captured on
+    // the user's profile at signup time.
+    const explicitLang = (req.query.language || req.headers['x-user-language'] || '')
+      .toString()
+      .toLowerCase();
+    const hasExplicitLang = config.supportedLanguages.includes(explicitLang);
+
     if (req.user) {
       req.locale = {
-        language: req.user.language || 'en',
+        language: hasExplicitLang ? explicitLang : req.user.language || 'en',
         country: req.user.country || 'US',
       };
       return next();
     }
 
-    const headerLang = (req.headers['x-user-language'] || req.headers['accept-language'] || '')
-      .split(',')[0]
-      .split('-')[0]
-      .toLowerCase();
+    const headerLang = hasExplicitLang
+      ? explicitLang
+      : (req.headers['accept-language'] || '').split(',')[0].split('-')[0].toLowerCase();
 
     const ip =
       req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket.remoteAddress;

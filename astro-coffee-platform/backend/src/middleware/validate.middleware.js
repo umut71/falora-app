@@ -12,7 +12,7 @@ function validate(schema, source = 'body') {
 
     if (error) {
       const details = error.details.map((d) => d.message);
-      return next(ApiError.badRequest('Validation failed', details));
+      return next(ApiError.badRequest('Girdi doğrulanamadı, lütfen bilgileri kontrol edin.', details));
     }
 
     req[source] = value;

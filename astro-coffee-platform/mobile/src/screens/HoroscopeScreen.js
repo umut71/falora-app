@@ -35,7 +35,10 @@ export default function HoroscopeScreen() {
       setLoading(true);
       setError('');
       try {
-        const res = await apiClient.get(`/horoscopes/${sign}`);
+        // Uygulama arayüzü tamamen Türkçe olduğundan, hesap dili farklı
+        // kayıtlıysa bile burç yorumunun her zaman Türkçe gelmesini garanti
+        // etmek için dili açıkça belirtiyoruz.
+        const res = await apiClient.get(`/horoscopes/${sign}`, { params: { language: 'tr' } });
         setContent(res.data.data.content);
       } catch (err) {
         setError(err.response?.data?.message || 'Burç yorumu yüklenemedi');

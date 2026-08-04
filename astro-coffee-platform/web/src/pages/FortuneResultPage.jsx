@@ -44,7 +44,7 @@ export default function FortuneResultPage() {
   }
 
   if (error) return <p className="text-red-400 text-center mt-10">{error}</p>;
-  if (!fortune) return <p className="text-center mt-10 text-gold-100">Yükleniyor...</p>;
+  if (!fortune) return <p className="text-center mt-10 text-gold-100">Geleceğiniz şekilleniyor...</p>;
 
   return (
     <div className="max-w-2xl mx-auto mt-10 p-6">

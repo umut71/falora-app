@@ -51,7 +51,7 @@ const createStarChart = asyncHandler(async (req, res) => {
     interpretationText = await generateCheap(messages, { maxTokens: 500 });
   } catch (err) {
     logger.error('Natal chart LLM generation failed', { error: err.message });
-    throw ApiError.internal('Star map interpretation could not be generated. Please try again.');
+    throw ApiError.internal('Yıldız haritası yorumu oluşturulamadı. Lütfen tekrar deneyin.');
   }
 
   const starChart = await StarChart.create({

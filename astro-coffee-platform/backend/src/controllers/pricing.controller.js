@@ -9,7 +9,7 @@ const ApiError = require('../utils/ApiError');
 const getPricing = asyncHandler(async (req, res) => {
   const tier = req.params.tier.toUpperCase();
   if (!['STARTER', 'PREMIUM', 'VIP'].includes(tier)) {
-    throw ApiError.badRequest('Invalid tier');
+    throw ApiError.badRequest('Geçersiz paket seçildi.');
   }
 
   const pricing = await getLocalizedPrice(tier, req.locale.country);

@@ -77,11 +77,11 @@ const refresh = asyncHandler(async (req, res) => {
   try {
     payload = verifyRefreshToken(refresh_token);
   } catch {
-    throw ApiError.unauthorized('Invalid or expired refresh token');
+    throw ApiError.unauthorized('Oturum yenileme anahtarı geçersiz veya süresi dolmuş. Lütfen tekrar giriş yapın.');
   }
 
   const user = await User.findByPk(payload.sub);
-  if (!user || !user.is_active) throw ApiError.unauthorized('User not found');
+  if (!user || !user.is_active) throw ApiError.unauthorized('Kullanıcı bulunamadı.');
 
   const tokens = issueTokens(user);
   res.json({ success: true, data: tokens });

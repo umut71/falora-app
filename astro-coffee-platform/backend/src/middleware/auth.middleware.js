@@ -12,19 +12,19 @@ async function authMiddleware(req, res, next) {
     const [scheme, token] = header.split(' ');
 
     if (scheme !== 'Bearer' || !token) {
-      throw ApiError.unauthorized('Missing or malformed Authorization header');
+      throw ApiError.unauthorized('Oturum bilgisi eksik veya hatalı. Lütfen tekrar giriş yapın.');
     }
 
     let payload;
     try {
       payload = verifyAccessToken(token);
     } catch (err) {
-      throw ApiError.unauthorized('Invalid or expired access token');
+      throw ApiError.unauthorized('Oturum süreniz doldu. Lütfen tekrar giriş yapın.');
     }
 
     const user = await User.findByPk(payload.sub);
     if (!user || !user.is_active) {
-      throw ApiError.unauthorized('User not found or inactive');
+      throw ApiError.unauthorized('Kullanıcı bulunamadı veya hesap aktif değil.');
     }
 
     req.user = user;

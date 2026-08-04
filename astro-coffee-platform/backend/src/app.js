@@ -47,7 +47,7 @@ app.use('/api', apiRoutes);
 
 // 404 handler for unmatched routes.
 app.use((req, res, next) => {
-  next(ApiError.notFound(`Route not found: ${req.method} ${req.originalUrl}`));
+  next(ApiError.notFound(`İstek yapılan adres bulunamadı: ${req.method} ${req.originalUrl}`));
 });
 
 app.use(errorHandlerMiddleware);

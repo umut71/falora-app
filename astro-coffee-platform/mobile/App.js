@@ -12,6 +12,7 @@ import UploadFortuneScreen from './src/screens/UploadFortuneScreen';
 import FortuneResultScreen from './src/screens/FortuneResultScreen';
 import SubscriptionScreen from './src/screens/SubscriptionScreen';
 import StarMapScreen from './src/screens/StarMapScreen';
+import SettingsScreen from './src/screens/SettingsScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -36,6 +37,7 @@ function RootNavigator() {
           <Stack.Screen name="FortuneResult" component={FortuneResultScreen} options={{ title: 'Kahve Falın' }} />
           <Stack.Screen name="Subscription" component={SubscriptionScreen} options={{ title: 'Abonelik' }} />
           <Stack.Screen name="StarMap" component={StarMapScreen} options={{ title: 'Yıldız Haritası' }} />
+          <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: 'Ayarlar' }} />
         </>
       ) : (
         <>

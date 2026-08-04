@@ -62,7 +62,7 @@ export default function UploadFortunePage() {
           disabled={loading}
           className="w-full bg-gold-600 text-mystic-950 font-semibold rounded py-2 disabled:opacity-50 hover:bg-gold-500"
         >
-          {loading ? 'Yükleniyor...' : 'Falımı Göster'}
+          {loading ? 'Geleceğiniz şekilleniyor...' : 'Falımı Göster'}
         </button>
       </form>
     </div>

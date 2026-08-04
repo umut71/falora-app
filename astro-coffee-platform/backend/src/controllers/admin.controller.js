@@ -34,7 +34,7 @@ const listUsers = asyncHandler(async (req, res) => {
 // GET /api/admin/users/:id — single user detail incl. recent fortunes/credit history.
 const getUser = asyncHandler(async (req, res) => {
   const user = await User.findByPk(req.params.id);
-  if (!user) throw ApiError.notFound('User not found');
+  if (!user) throw ApiError.notFound('Kullanıcı bulunamadı.');
 
   const [fortunes, transactions] = await Promise.all([
     Fortune.findAll({ where: { user_id: user.id }, order: [['created_at', 'DESC']], limit: 20 }),
@@ -82,7 +82,7 @@ const listFortunes = asyncHandler(async (req, res) => {
 const regenerateFortune = asyncHandler(async (req, res) => {
   const { fortune_id } = req.body;
   const fortune = await Fortune.findByPk(fortune_id);
-  if (!fortune) throw ApiError.notFound('Fortune not found');
+  if (!fortune) throw ApiError.notFound('Fal kaydı bulunamadı.');
 
   fortune.status = FORTUNE_STATUS.PENDING;
   fortune.error_message = null;

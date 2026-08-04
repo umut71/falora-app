@@ -12,14 +12,14 @@ const UNLIMITED = -1;
 async function decrementCredit(userId, { type = 'credit', amount = 1, reason } = {}) {
   return sequelize.transaction(async (t) => {
     const user = await User.findByPk(userId, { transaction: t, lock: t.LOCK.UPDATE });
-    if (!user) throw ApiError.notFound('User not found');
+    if (!user) throw ApiError.notFound('Kullanıcı bulunamadı.');
 
     const field = type === 'question' ? 'remaining_questions' : 'remaining_credits';
     const current = user[field];
 
     if (current !== UNLIMITED) {
       if (current < amount) {
-        throw ApiError.forbidden('Insufficient credits');
+        throw ApiError.forbidden('Yeterli krediniz bulunmuyor.');
       }
       user[field] = current - amount;
       await user.save({ transaction: t });
@@ -45,7 +45,7 @@ async function decrementCredit(userId, { type = 'credit', amount = 1, reason } =
 async function addCredit(userId, { type = 'credit', amount, reason, createdBy = 'ADMIN' } = {}) {
   return sequelize.transaction(async (t) => {
     const user = await User.findByPk(userId, { transaction: t, lock: t.LOCK.UPDATE });
-    if (!user) throw ApiError.notFound('User not found');
+    if (!user) throw ApiError.notFound('Kullanıcı bulunamadı.');
 
     const field = type === 'question' ? 'remaining_questions' : 'remaining_credits';
 

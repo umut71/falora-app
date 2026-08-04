@@ -13,7 +13,7 @@ const uploadMiddleware = multer({
   limits: { fileSize: MAX_FILE_SIZE_BYTES },
   fileFilter: (req, file, cb) => {
     if (!ALLOWED_MIME_TYPES.includes(file.mimetype)) {
-      return cb(ApiError.badRequest('Only JPEG, PNG or WEBP images are allowed'));
+      return cb(ApiError.badRequest('Yalnızca JPEG, PNG veya WEBP formatında görseller yükleyebilirsiniz.'));
     }
     cb(null, true);
   },

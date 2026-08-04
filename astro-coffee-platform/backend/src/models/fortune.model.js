@@ -24,6 +24,8 @@ Fortune.init(
     quality_meta: { type: DataTypes.JSONB },
     tts_url: { type: DataTypes.STRING(500) },
     error_message: { type: DataTypes.STRING(500) },
+    credit_charged: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+    credit_refunded: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
   },
   {
     sequelize,

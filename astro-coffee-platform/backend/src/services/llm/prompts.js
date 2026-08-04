@@ -55,6 +55,19 @@ function buildNatalChartPrompt(chartData, language, subjectName) {
   const langName = LANGUAGE_NAMES[language] || 'English';
   const chartSummary = JSON.stringify(chartData);
 
+  // Türkçe yorumlarda astrolojik teknik terimlerin doğru Türkçe
+  // karşılıklarının kullanılmasını garanti altına alan ek talimat.
+  // Örn. "Sun sign" yerine "Güneş burcu", "Ascendant" yerine "Yükselen burç".
+  const turkishGlossary =
+    language === 'tr'
+      ? ' IMPORTANT — Turkish terminology: Always use the proper Turkish astrological terms, never English ones: ' +
+        '"Sun sign" -> "Güneş burcu", "Moon sign" -> "Ay burcu", "Ascendant/Rising sign" -> "Yükselen burç", ' +
+        '"natal chart" -> "doğum haritası", "house" -> "ev", "planet placement" -> "gezegen yerleşimi", ' +
+        '"retrograde" -> "retro (geri hareket)", "aspect" -> "açı", "conjunction" -> "kavuşum", ' +
+        '"element" -> "element (ateş/toprak/hava/su)". Zodiac sign names must be in Turkish: ' +
+        'Koç, Boğa, İkizler, Yengeç, Aslan, Başak, Terazi, Akrep, Yay, Oğlak, Kova, Balık.'
+      : '';
+
   return [
     {
       role: 'system',
@@ -63,7 +76,8 @@ function buildNatalChartPrompt(chartData, language, subjectName) {
         'You are given real, precomputed astronomical data (sun sign, moon sign, ascendant, planet positions, ' +
         'house cusps) — treat these as ground truth and never contradict or recompute them. ' +
         'Keep the tone positive, tasteful and mystical. Never give medical, legal, or financial advice, and ' +
-        'never make definitive claims about death or serious illness. This is entertainment only.',
+        'never make definitive claims about death or serious illness. This is entertainment only.' +
+        turkishGlossary,
     },
     {
       role: 'user',

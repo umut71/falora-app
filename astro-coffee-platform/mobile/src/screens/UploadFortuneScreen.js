@@ -39,6 +39,9 @@ export default function UploadFortuneScreen({ navigation }) {
       type: 'image/jpeg',
     });
     if (question) formData.append('question', question);
+    // Uygulama arayüzü şu an tamamen Türkçe olduğundan, sonucun her zaman
+    // Türkçe üretilmesi için dili açıkça belirtiyoruz (hesap dili farklıysa bile).
+    formData.append('language', 'tr');
 
     try {
       const res = await apiClient.post('/fortunes/upload', formData, {
