@@ -51,8 +51,8 @@ export default function SubscriptionScreen() {
             {plan.pricing.totalPrice} {plan.pricing.currency}/ay
           </Text>
           <Text style={styles.desc}>
-            {plan.credits === -1 ? 'Sınırsız' : plan.credits} fal ·{' '}
-            {plan.questions === -1 ? 'Sınırsız' : plan.questions} soru
+            {plan.credits === -1 ? '100 Fal' : plan.credits} fal ·{' '}
+            {plan.questions === -1 ? '100 Fal' : plan.questions} soru
           </Text>
           <TouchableOpacity
             style={styles.button}

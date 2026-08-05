@@ -7,9 +7,9 @@ INSERT INTO pricing_table (tier, country, currency, base_price, tax_rate, commis
 ('PREMIUM', 'US', 'USD', 9.99,  0.20, 0.15),
 ('VIP',     'US', 'USD', 19.99, 0.20, 0.15),
 
-('STARTER', 'TR', 'TRY', 89.99,  0.20, 0.15),
-('PREMIUM', 'TR', 'TRY', 179.99, 0.20, 0.15),
-('VIP',     'TR', 'TRY', 349.99, 0.20, 0.15),
+('STARTER', 'TR', 'TRY', 49.99,  0.20, 0.15),
+('PREMIUM', 'TR', 'TRY', 129.99, 0.20, 0.15),
+('VIP',     'TR', 'TRY', 299.99, 0.20, 0.15),
 
 ('STARTER', 'DE', 'EUR', 4.49,  0.19, 0.15),
 ('PREMIUM', 'DE', 'EUR', 8.99,  0.19, 0.15),

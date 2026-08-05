@@ -161,6 +161,6 @@ module.exports = {
     FREE: { credits: 1, questions: 0, dailyReset: true },
     STARTER: { credits: 10, questions: 5, dailyReset: false },
     PREMIUM: { credits: 30, questions: 20, dailyReset: false },
-    VIP: { credits: -1, questions: -1, dailyReset: false }, // -1 = unlimited
+    VIP: { credits: 100, questions: 100, dailyReset: false }, // 100 fal / 100 soru
   },
 };
