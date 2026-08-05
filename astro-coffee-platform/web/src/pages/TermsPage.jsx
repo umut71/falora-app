@@ -38,7 +38,7 @@ export default function TermsPage() {
             <li>Platforma üye olmak için 18 yaşını doldurmuş olmanız gerekir.</li>
             <li>Kayıt sırasında doğru ve güncel bilgiler vermekle yükümlüsünüz.</li>
             <li>Hesap bilgilerinizin gizliliğini korumak sizin sorumluluğunuzdadır.</li>
-            <li>Hesabınızı istediğiniz an uygulama içinden veya destek@falora.com.tr üzerinden kalıcı olarak silebilirsiniz.</li>
+            <li>Hesabınızı istediğiniz an uygulama içinden veya berkyurekumut@gmail.com üzerinden kalıcı olarak silebilirsiniz.</li>
           </ul>
         </section>
 
@@ -90,7 +90,7 @@ export default function TermsPage() {
           <h2 className="text-xl font-bold text-gold-300 mb-2">9. Uygulanacak Hukuk ve İletişim</h2>
           <p>
             Bu Koşullar Türkiye Cumhuriyeti hukukuna tabidir. Her türlü soru ve talebiniz için:{' '}
-            <a href="mailto:destek@falora.com.tr" className="text-gold-400 underline">destek@falora.com.tr</a>
+            <a href="mailto:berkyurekumut@gmail.com" className="text-gold-400 underline">berkyurekumut@gmail.com</a>
           </p>
         </section>
       </div>

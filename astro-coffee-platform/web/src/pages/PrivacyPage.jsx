@@ -58,7 +58,7 @@ export default function PrivacyPage() {
             Verileriniz, endüstri standardı şifreleme yöntemleri ile korunan sunucularda saklanır.
             Hesabınızı sildiğinizde tüm fallarınız, yıldız haritalarınız ve profil bilgileriniz
             kalıcı olarak silinir. Hesap silme işlemini uygulama içindeki "Hesabımı Sil" seçeneği
-            ile veya destek@falora.com.tr adresine e-posta göndererek talep edebilirsiniz.
+            ile veya berkyurekumut@gmail.com adresine e-posta göndererek talep edebilirsiniz.
           </p>
         </section>
 
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
             <li>Zarara uğramanız hâlinde zararın giderilmesini talep etme.</li>
           </ul>
           <p className="mt-2">
-            Bu haklarınızı kullanmak için <a href="mailto:destek@falora.com.tr" className="text-gold-400 underline">destek@falora.com.tr</a> adresine
+            Bu haklarınızı kullanmak için <a href="mailto:berkyurekumut@gmail.com" className="text-gold-400 underline">berkyurekumut@gmail.com</a> adresine
             başvurabilirsiniz.
           </p>
         </section>
@@ -90,7 +90,7 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-bold text-gold-300 mb-2">8. İletişim</h2>
           <p>
             Gizlilik Politikamız hakkındaki tüm soru ve talepleriniz için:{' '}
-            <a href="mailto:destek@falora.com.tr" className="text-gold-400 underline">destek@falora.com.tr</a>
+            <a href="mailto:berkyurekumut@gmail.com" className="text-gold-400 underline">berkyurekumut@gmail.com</a>
           </p>
         </section>
       </div>

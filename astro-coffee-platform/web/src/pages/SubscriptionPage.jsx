@@ -97,8 +97,8 @@ export default function SubscriptionPage() {
                 {selectedTier} paketiyle ilgilendiğiniz için teşekkür ederiz. Ödeme sistemi
                 aktif olduğunda güvenli bir şekilde satın alma işleminizi
                 gerçekleştirebileceksiniz. Sorularınız için:{' '}
-                <a href="mailto:destek@falora.com.tr" className="text-gold-400 underline">
-                  destek@falora.com.tr
+                <a href="mailto:berkyurekumut@gmail.com" className="text-gold-400 underline">
+                  berkyurekumut@gmail.com
                 </a>
               </p>
             </div>

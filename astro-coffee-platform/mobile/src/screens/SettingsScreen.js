@@ -71,7 +71,7 @@ export default function SettingsScreen() {
     } catch (err) {
       Alert.alert(
         'İşlem Başarısız',
-        err.response?.data?.message || 'Hesap silinirken bir sorun oluştu. Lütfen tekrar deneyin veya destek@falora.com.tr adresine yazın.'
+        err.response?.data?.message || 'Hesap silinirken bir sorun oluştu. Lütfen tekrar deneyin veya berkyurekumut@gmail.com adresine yazın.'
       );
     } finally {
       setDeleting(false);
@@ -144,7 +144,7 @@ export default function SettingsScreen() {
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Destek</Text>
         <Text style={styles.infoLine}>
-          Soru ve talepleriniz için: destek@falora.com.tr
+          Soru ve talepleriniz için: berkyurekumut@gmail.com
         </Text>
       </View>
 

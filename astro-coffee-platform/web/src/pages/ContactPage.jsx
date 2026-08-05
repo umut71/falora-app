@@ -17,8 +17,8 @@ export default function ContactPage() {
             <span className="text-2xl">📧</span>
             <div>
               <h2 className="font-bold text-gold-300">Destek E-postası</h2>
-              <a href="mailto:destek@falora.com.tr" className="text-gold-400 underline">
-                destek@falora.com.tr
+              <a href="mailto:berkyurekumut@gmail.com" className="text-gold-400 underline">
+                berkyurekumut@gmail.com
               </a>
               <p className="text-sm text-gold-100/70 mt-1">
                 Hesap işlemleri, ödeme sorunları ve teknik destek için.
@@ -31,6 +31,14 @@ export default function ContactPage() {
             <div>
               <h2 className="font-bold text-gold-300">Web Sitesi</h2>
               <p>falora.com.tr</p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 bg-mystic-950/60 border border-gold-500/20 rounded-lg p-4">
+            <span className="text-2xl">📍</span>
+            <div>
+              <h2 className="font-bold text-gold-300">Adres</h2>
+              <p>Çanakkale, Türkiye</p>
             </div>
           </div>
 
@@ -53,7 +61,7 @@ export default function ContactPage() {
             sonra <strong>Profilim &gt; Tehlikeli Bölge &gt; Hesabımı Kalıcı Olarak Sil</strong>{' '}
             adımlarını, mobil uygulamada ise <strong>Ayarlar &gt; Hesabımı Sil</strong> adımlarını
             izleyebilirsiniz. Dilerseniz kayıtlı e-posta adresinizden{' '}
-            <a href="mailto:destek@falora.com.tr" className="text-gold-400 underline">destek@falora.com.tr</a>{' '}
+            <a href="mailto:berkyurekumut@gmail.com" className="text-gold-400 underline">berkyurekumut@gmail.com</a>{' '}
             adresine "Hesap Silme Talebi" konulu bir e-posta da gönderebilirsiniz; talebiniz en geç
             48 saat içinde işleme alınır.
           </p>

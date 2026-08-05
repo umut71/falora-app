@@ -20,8 +20,8 @@ export default function SalesAgreementPage() {
           <li>Satıcı Web Sitesi: falora.com.tr</li>
           <li>
             Satıcı E-posta:{' '}
-            <a href="mailto:destek@falora.com.tr" className="text-gold-400 underline">
-              destek@falora.com.tr
+            <a href="mailto:berkyurekumut@gmail.com" className="text-gold-400 underline">
+              berkyurekumut@gmail.com
             </a>
           </li>
         </ul>
@@ -92,8 +92,8 @@ export default function SalesAgreementPage() {
 
         <p className="text-sm text-gold-100/60 mt-8">
           Sorularınız için:{' '}
-          <a href="mailto:destek@falora.com.tr" className="text-gold-400 underline">
-            destek@falora.com.tr
+          <a href="mailto:berkyurekumut@gmail.com" className="text-gold-400 underline">
+            berkyurekumut@gmail.com
           </a>
         </p>
       </div>

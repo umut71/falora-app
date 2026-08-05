@@ -18,9 +18,9 @@ export default function Footer() {
           Falora'daki tüm yorumlar yalnızca eğlence amaçlıdır; tıbbi, hukuki veya finansal tavsiye değildir.
         </p>
         <p className="text-center text-xs text-gold-100/50">
-          © {new Date().getFullYear()} Falora — falora.com.tr · Destek:{' '}
-          <a href="mailto:destek@falora.com.tr" className="underline hover:text-gold-400">
-            destek@falora.com.tr
+          © {new Date().getFullYear()} Falora — falora.com.tr · Çanakkale, Türkiye · Destek:{' '}
+          <a href="mailto:berkyurekumut@gmail.com" className="underline hover:text-gold-400">
+            berkyurekumut@gmail.com
           </a>
         </p>
       </div>

@@ -58,8 +58,8 @@ export default function RefundPolicyPage() {
         <ol className="list-decimal list-inside mb-4 space-y-2 text-gold-100/90">
           <li>
             Kayıtlı e-posta adresinizden{' '}
-            <a href="mailto:destek@falora.com.tr" className="text-gold-400 underline">
-              destek@falora.com.tr
+            <a href="mailto:berkyurekumut@gmail.com" className="text-gold-400 underline">
+              berkyurekumut@gmail.com
             </a>{' '}
             adresine "İade Talebi" konulu bir e-posta gönderin.
           </li>
@@ -81,8 +81,8 @@ export default function RefundPolicyPage() {
 
         <p className="text-sm text-gold-100/60 mt-8">
           Sorularınız için:{' '}
-          <a href="mailto:destek@falora.com.tr" className="text-gold-400 underline">
-            destek@falora.com.tr
+          <a href="mailto:berkyurekumut@gmail.com" className="text-gold-400 underline">
+            berkyurekumut@gmail.com
           </a>
         </p>
       </div>
