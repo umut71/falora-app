@@ -10,6 +10,8 @@ export default function Footer() {
           <Link to="/about" className="hover:text-gold-400">Hakkımızda</Link>
           <Link to="/privacy" className="hover:text-gold-400">Gizlilik Politikası</Link>
           <Link to="/terms" className="hover:text-gold-400">Kullanım Koşulları</Link>
+          <Link to="/sales-agreement" className="hover:text-gold-400">Mesafeli Satış Sözleşmesi</Link>
+          <Link to="/refund-policy" className="hover:text-gold-400">İade ve İptal Şartları</Link>
           <Link to="/contact" className="hover:text-gold-400">İletişim</Link>
         </div>
         <p className="text-center text-xs text-gold-100/50 mb-1">

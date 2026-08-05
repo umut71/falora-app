@@ -67,8 +67,8 @@ export default function SubscriptionPage() {
               <span className="text-sm font-normal">/ay</span>
             </p>
             <p className="text-gold-100/80 mb-4">
-              {plan.credits === -1 ? '100 Fal' : plan.credits} kahve falı ·{' '}
-              {plan.questions === -1 ? '100 Fal' : plan.questions} ek soru
+              {plan.credits === -1 ? '100' : plan.credits} kahve falı ·{' '}
+              {plan.questions === -1 ? '100' : plan.questions} ek soru
             </p>
             <button
               onClick={() => handleSelectPlan(plan.tier)}

@@ -49,10 +49,13 @@ export default function ContactPage() {
         <div className="mt-8 border-t border-gold-500/20 pt-6">
           <h2 className="font-bold text-gold-300 mb-2">Hesap Silme Talepleri</h2>
           <p className="text-sm text-gold-100/80">
-            Hesabınızı ve tüm verilerinizi kalıcı olarak silmek için mobil uygulamadaki
-            Ayarlar &gt; Hesabımı Sil adımlarını izleyebilir ya da kayıtlı e-posta adresinizden{' '}
+            Hesabınızı ve tüm verilerinizi kalıcı olarak silmek için web sitemizde giriş yaptıktan
+            sonra <strong>Profilim &gt; Tehlikeli Bölge &gt; Hesabımı Kalıcı Olarak Sil</strong>{' '}
+            adımlarını, mobil uygulamada ise <strong>Ayarlar &gt; Hesabımı Sil</strong> adımlarını
+            izleyebilirsiniz. Dilerseniz kayıtlı e-posta adresinizden{' '}
             <a href="mailto:destek@falora.com.tr" className="text-gold-400 underline">destek@falora.com.tr</a>{' '}
-            adresine "Hesap Silme Talebi" konulu bir e-posta gönderebilirsiniz.
+            adresine "Hesap Silme Talebi" konulu bir e-posta da gönderebilirsiniz; talebiniz en geç
+            48 saat içinde işleme alınır.
           </p>
         </div>
       </div>

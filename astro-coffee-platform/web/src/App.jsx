@@ -18,6 +18,8 @@ import TermsPage from './pages/TermsPage';
 import ContactPage from './pages/ContactPage';
 import AboutPage from './pages/AboutPage';
 import ProfilePage from './pages/ProfilePage';
+import SalesAgreementPage from './pages/SalesAgreementPage';
+import RefundPolicyPage from './pages/RefundPolicyPage';
 
 export default function App() {
   return (
@@ -34,6 +36,8 @@ export default function App() {
             <Route path="/star-map" element={<StarMapPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
+            <Route path="/sales-agreement" element={<SalesAgreementPage />} />
+            <Route path="/refund-policy" element={<RefundPolicyPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route

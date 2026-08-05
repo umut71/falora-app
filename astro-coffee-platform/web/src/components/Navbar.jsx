@@ -22,6 +22,17 @@ export default function Navbar() {
         <Link to="/star-map" className="hover:text-gold-400">Yıldız Haritası</Link>
         <Link to="/subscription" className="hover:text-gold-400">Planlar</Link>
         {user && <Link to="/profile" className="hover:text-gold-400">Profilim</Link>}
+        {user && (
+          <Link
+            to="/profile"
+            title="Kalan fal ve soru hakkınız"
+            className="flex items-center gap-1 bg-mystic-900/80 border border-gold-500/40 rounded-full px-3 py-1 text-sm hover:border-gold-400"
+          >
+            ☕ {user.remaining_credits === -1 ? '∞' : user.remaining_credits}
+            <span className="text-gold-100/50 mx-1">·</span>
+            💬 {user.remaining_questions === -1 ? '∞' : user.remaining_questions}
+          </Link>
+        )}
         {user?.is_admin && <Link to="/admin" className="hover:text-gold-400">Yönetim</Link>}
         {user ? (
           <button onClick={handleLogout} className="bg-gold-600 text-mystic-950 font-semibold px-3 py-1 rounded">
