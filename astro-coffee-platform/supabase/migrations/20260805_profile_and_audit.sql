@@ -11,6 +11,10 @@ alter table users add column if not exists avatar_url varchar(500);
 alter table users add column if not exists bio varchar(500);
 alter table users add column if not exists timezone varchar(64);
 
+-- fortunes tablosunda eksik olabilen kredi kolonları (Sequelize modeli bekliyor)
+alter table fortunes add column if not exists credit_charged boolean not null default false;
+alter table fortunes add column if not exists credit_refunded boolean not null default false;
+
 -- audit_logs yoksa oluştur
 create table if not exists audit_logs (
   id uuid primary key default uuid_generate_v4(),

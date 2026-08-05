@@ -40,6 +40,11 @@ create table if not exists users (
   updated_at timestamptz not null default now()
 );
 
+-- Mevcut kurulumlar için eksik kolonları tamamla (idempotent)
+alter table users add column if not exists avatar_url varchar(500);
+alter table users add column if not exists bio varchar(500);
+alter table users add column if not exists timezone varchar(64);
+
 -- ---------------------------------------------------------------------------
 -- subscriptions
 -- ---------------------------------------------------------------------------
@@ -109,11 +114,62 @@ create table if not exists fortunes (
   quality_meta jsonb,
   tts_url varchar(500),
   error_message varchar(500),
+  credit_charged boolean not null default false,
+  credit_refunded boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 create index if not exists idx_fortunes_user_id on fortunes(user_id);
 create index if not exists idx_fortunes_status on fortunes(status);
+
+-- Mevcut kurulumlar için eksik kolonları tamamla (idempotent)
+alter table fortunes add column if not exists credit_charged boolean not null default false;
+alter table fortunes add column if not exists credit_refunded boolean not null default false;
+
+-- ---------------------------------------------------------------------------
+-- star_charts — natal/star chart readings.
+-- ---------------------------------------------------------------------------
+create table if not exists star_charts (
+  id uuid primary key default uuid_generate_v4(),
+  user_id uuid not null references users(id) on delete cascade,
+  birth_date date not null,
+  birth_time varchar(10),
+  birth_place varchar(255),
+  latitude numeric(9, 6),
+  longitude numeric(9, 6),
+  status varchar(20) not null default 'PENDING',
+  chart_json jsonb,
+  interpretation text,
+  language varchar(10) not null default 'en',
+  error_message varchar(500),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_star_charts_user_id on star_charts(user_id);
+
+-- ---------------------------------------------------------------------------
+-- payments — one row per payment attempt across all providers.
+-- ---------------------------------------------------------------------------
+create table if not exists payments (
+  id uuid primary key default uuid_generate_v4(),
+  user_id uuid not null references users(id) on delete cascade,
+  provider varchar(30) not null,
+  provider_ref varchar(255),
+  package_code varchar(50),
+  credits_granted integer not null default 0,
+  questions_granted integer not null default 0,
+  amount_gross numeric(10, 2) not null default 0,
+  amount_net numeric(10, 2) not null default 0,
+  commission_amount numeric(10, 2) not null default 0,
+  tax_amount numeric(10, 2) not null default 0,
+  currency varchar(3) not null default 'USD',
+  status varchar(20) not null default 'PENDING',
+  raw_payload jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_payments_user_id on payments(user_id);
+create index if not exists idx_payments_status on payments(status);
 
 -- ---------------------------------------------------------------------------
 -- pricing_table — per tier/country pricing (tax + commission rates included).
@@ -175,11 +231,15 @@ insert into storage.buckets (id, name, public)
 values ('fortune-images', 'fortune-images', true)
 on conflict (id) do nothing;
 
-create policy if not exists "fortune-images public read"
+-- NOT: Postgres "create policy if not exists" desteklemez; idempotentlik
+-- için önce drop policy if exists, sonra create policy kullanıyoruz.
+drop policy if exists "fortune-images public read" on storage.objects;
+create policy "fortune-images public read"
   on storage.objects for select
   using (bucket_id = 'fortune-images');
 
-create policy if not exists "fortune-images service role write"
+drop policy if exists "fortune-images service role write" on storage.objects;
+create policy "fortune-images service role write"
   on storage.objects for insert
   with check (bucket_id = 'fortune-images' and auth.role() = 'service_role');
 
@@ -197,40 +257,69 @@ alter table users enable row level security;
 alter table subscriptions enable row level security;
 alter table credit_transactions enable row level security;
 alter table fortunes enable row level security;
+alter table star_charts enable row level security;
+alter table payments enable row level security;
 alter table horoscopes enable row level security;
 alter table pricing_table enable row level security;
 alter table audit_logs enable row level security;
 
-create policy if not exists "users select own row"
+drop policy if exists "users select own row" on users;
+create policy "users select own row"
   on users for select using (auth.uid() = id);
-create policy if not exists "users service role full access"
+drop policy if exists "users service role full access" on users;
+create policy "users service role full access"
   on users for all using (auth.role() = 'service_role');
 
-create policy if not exists "subscriptions select own rows"
+drop policy if exists "subscriptions select own rows" on subscriptions;
+create policy "subscriptions select own rows"
   on subscriptions for select using (auth.uid() = user_id);
-create policy if not exists "subscriptions service role full access"
+drop policy if exists "subscriptions service role full access" on subscriptions;
+create policy "subscriptions service role full access"
   on subscriptions for all using (auth.role() = 'service_role');
 
-create policy if not exists "credit_transactions select own rows"
+drop policy if exists "credit_transactions select own rows" on credit_transactions;
+create policy "credit_transactions select own rows"
   on credit_transactions for select using (auth.uid() = user_id);
-create policy if not exists "credit_transactions service role full access"
+drop policy if exists "credit_transactions service role full access" on credit_transactions;
+create policy "credit_transactions service role full access"
   on credit_transactions for all using (auth.role() = 'service_role');
 
-create policy if not exists "fortunes select own rows"
+drop policy if exists "fortunes select own rows" on fortunes;
+create policy "fortunes select own rows"
   on fortunes for select using (auth.uid() = user_id);
-create policy if not exists "fortunes service role full access"
+drop policy if exists "fortunes service role full access" on fortunes;
+create policy "fortunes service role full access"
   on fortunes for all using (auth.role() = 'service_role');
 
+drop policy if exists "star_charts select own rows" on star_charts;
+create policy "star_charts select own rows"
+  on star_charts for select using (auth.uid() = user_id);
+drop policy if exists "star_charts service role full access" on star_charts;
+create policy "star_charts service role full access"
+  on star_charts for all using (auth.role() = 'service_role');
+
+drop policy if exists "payments select own rows" on payments;
+create policy "payments select own rows"
+  on payments for select using (auth.uid() = user_id);
+drop policy if exists "payments service role full access" on payments;
+create policy "payments service role full access"
+  on payments for all using (auth.role() = 'service_role');
+
 -- Horoscopes and pricing are public reference data (no per-user ownership).
-create policy if not exists "horoscopes public read"
+drop policy if exists "horoscopes public read" on horoscopes;
+create policy "horoscopes public read"
   on horoscopes for select using (true);
-create policy if not exists "horoscopes service role write"
+drop policy if exists "horoscopes service role write" on horoscopes;
+create policy "horoscopes service role write"
   on horoscopes for all using (auth.role() = 'service_role');
 
-create policy if not exists "pricing_table public read"
+drop policy if exists "pricing_table public read" on pricing_table;
+create policy "pricing_table public read"
   on pricing_table for select using (true);
-create policy if not exists "pricing_table service role write"
+drop policy if exists "pricing_table service role write" on pricing_table;
+create policy "pricing_table service role write"
   on pricing_table for all using (auth.role() = 'service_role');
 
-create policy if not exists "audit_logs service role only"
+drop policy if exists "audit_logs service role only" on audit_logs;
+create policy "audit_logs service role only"
   on audit_logs for all using (auth.role() = 'service_role');
