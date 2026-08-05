@@ -21,6 +21,7 @@ export default function Navbar() {
         <Link to="/upload" className="hover:text-gold-400">Kahve Falı Analizi</Link>
         <Link to="/star-map" className="hover:text-gold-400">Yıldız Haritası</Link>
         <Link to="/subscription" className="hover:text-gold-400">Planlar</Link>
+        {user && <Link to="/profile" className="hover:text-gold-400">Profilim</Link>}
         {user?.is_admin && <Link to="/admin" className="hover:text-gold-400">Yönetim</Link>}
         {user ? (
           <button onClick={handleLogout} className="bg-gold-600 text-mystic-950 font-semibold px-3 py-1 rounded">

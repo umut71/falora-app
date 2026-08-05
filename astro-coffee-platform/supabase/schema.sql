@@ -22,6 +22,9 @@ create table if not exists users (
   email varchar(255) not null unique,
   password_hash varchar(255) not null,
   display_name varchar(120),
+  avatar_url varchar(500),
+  bio varchar(500),
+  timezone varchar(64),
   language varchar(10) not null default 'en',
   country varchar(2) not null default 'US',
   currency varchar(3) not null default 'USD',
@@ -134,11 +137,15 @@ create unique index if not exists uq_pricing_tier_country on pricing_table(tier,
 -- ---------------------------------------------------------------------------
 create table if not exists audit_logs (
   id uuid primary key default uuid_generate_v4(),
-  actor_user_id uuid references users(id) on delete set null,
+  admin_user_id uuid references users(id) on delete set null,
   action varchar(100) not null,
-  details jsonb,
+  target_type varchar(50),
+  target_id varchar(255),
+  payload jsonb,
   created_at timestamptz not null default now()
 );
+create index if not exists idx_audit_logs_admin_user_id on audit_logs(admin_user_id);
+create index if not exists idx_audit_logs_action on audit_logs(action);
 
 -- ---------------------------------------------------------------------------
 -- Seed default pricing (matches backend/src/db/seed.sql — safe if it

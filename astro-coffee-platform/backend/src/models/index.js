@@ -9,6 +9,7 @@ const Fortune = require('./fortune.model');
 const PricingTable = require('./pricingTable.model');
 const StarChart = require('./starChart.model');
 const Payment = require('./payment.model');
+const AuditLog = require('./auditLog.model');
 
 User.hasMany(Subscription, { foreignKey: 'user_id' });
 Subscription.belongsTo(User, { foreignKey: 'user_id' });
@@ -25,6 +26,8 @@ StarChart.belongsTo(User, { foreignKey: 'user_id' });
 User.hasMany(Payment, { foreignKey: 'user_id' });
 Payment.belongsTo(User, { foreignKey: 'user_id' });
 
+AuditLog.belongsTo(User, { foreignKey: 'admin_user_id', as: 'admin' });
+
 module.exports = {
   sequelize,
   User,
@@ -35,4 +38,5 @@ module.exports = {
   PricingTable,
   StarChart,
   Payment,
+  AuditLog,
 };

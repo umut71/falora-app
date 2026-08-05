@@ -3,8 +3,9 @@
 const { Op } = require('sequelize');
 const asyncHandler = require('../utils/asyncHandler');
 const ApiError = require('../utils/ApiError');
-const { User, Fortune, CreditTransaction, Payment, sequelize } = require('../models');
+const { User, Fortune, CreditTransaction, Payment, AuditLog, sequelize } = require('../models');
 const { addCredit, decrementCredit } = require('../services/credit.service');
+const { recordAudit } = require('../services/audit.service');
 const { fortuneQueue, queueEnabled } = require('../jobs/queues');
 const { processFortuneJob } = require('../jobs/fortune.worker');
 const { generateDailyHoroscopes } = require('../jobs/horoscope.cron');
@@ -12,11 +13,23 @@ const { FORTUNE_STATUS } = require('../utils/constants');
 const logger = require('../config/logger');
 
 // GET /api/admin/users — paginated user list with basic usage stats.
+// Optional ?search= filters by email or display_name (case-insensitive).
 const listUsers = asyncHandler(async (req, res) => {
   const page = parseInt(req.query.page || '1', 10);
   const pageSize = Math.min(parseInt(req.query.page_size || '20', 10), 100);
 
+  const where = {};
+  if (req.query.search) {
+    const term = `%${req.query.search.trim()}%`;
+    where[Op.or] = [
+      { email: { [Op.iLike]: term } },
+      { display_name: { [Op.iLike]: term } },
+    ];
+  }
+  if (req.query.tier) where.subscription_tier = req.query.tier;
+
   const { rows, count } = await User.findAndCountAll({
+    where,
     order: [['created_at', 'DESC']],
     limit: pageSize,
     offset: (page - 1) * pageSize,
@@ -56,7 +69,85 @@ const adjustCredits = asyncHandler(async (req, res) => {
       ? await decrementCredit(user_id, { type, amount, reason })
       : await addCredit(user_id, { type, amount, reason, createdBy: 'ADMIN' });
 
+  await recordAudit({
+    adminUserId: req.user.id,
+    action: 'CREDITS_ADJUST',
+    targetType: 'user',
+    targetId: user_id,
+    payload: { type, amount, direction, reason },
+  });
+
   res.json({ success: true, data: { user: user.toSafeJSON() } });
+});
+
+// PATCH /api/admin/users/:id — kullanıcıyı banla/aktifleştir (is_active).
+const updateUserStatus = asyncHandler(async (req, res) => {
+  const user = await User.findByPk(req.params.id);
+  if (!user) throw ApiError.notFound('Kullanıcı bulunamadı.');
+  if (user.is_admin && req.body.is_active === false) {
+    throw ApiError.forbidden('Yönetici hesapları devre dışı bırakılamaz.');
+  }
+
+  if (typeof req.body.is_active === 'boolean') {
+    user.is_active = req.body.is_active;
+  }
+  await user.save();
+
+  await recordAudit({
+    adminUserId: req.user.id,
+    action: req.body.is_active ? 'USER_UNBAN' : 'USER_BAN',
+    targetType: 'user',
+    targetId: user.id,
+    payload: { is_active: user.is_active },
+  });
+
+  res.json({ success: true, data: { user: user.toSafeJSON() } });
+});
+
+// GET /api/admin/payments — tüm ödeme kayıtları (sayfalı, filtrelenebilir).
+const listPayments = asyncHandler(async (req, res) => {
+  const page = parseInt(req.query.page || '1', 10);
+  const pageSize = Math.min(parseInt(req.query.page_size || '20', 10), 100);
+
+  const where = {};
+  if (req.query.status) where.status = req.query.status;
+  if (req.query.provider) where.provider = req.query.provider;
+  if (req.query.user_id) where.user_id = req.query.user_id;
+
+  const { rows, count } = await Payment.findAndCountAll({
+    where,
+    include: [{ model: User, attributes: ['id', 'email'] }],
+    order: [['created_at', 'DESC']],
+    limit: pageSize,
+    offset: (page - 1) * pageSize,
+  });
+
+  res.json({
+    success: true,
+    data: { payments: rows, pagination: { page, pageSize, total: count } },
+  });
+});
+
+// GET /api/admin/audit-logs — son admin aksiyonları (sayfalı).
+const listAuditLogs = asyncHandler(async (req, res) => {
+  const page = parseInt(req.query.page || '1', 10);
+  const pageSize = Math.min(parseInt(req.query.page_size || '50', 10), 200);
+
+  const where = {};
+  if (req.query.action) where.action = req.query.action;
+
+  const { rows, count } = await AuditLog.findAndCountAll({
+    where,
+    include: [{ model: User, as: 'admin', attributes: ['id', 'email'] }],
+    order: [['created_at', 'DESC']],
+    limit: pageSize,
+    offset: (page - 1) * pageSize,
+  });
+
+  res.json({
+    success: true,
+    data: { logs: rows, pagination: { page, pageSize, total: count } },
+  });
 });
 
 // GET /api/admin/fortunes — view all generated content (paginated, filterable by status).
@@ -87,6 +178,13 @@ const regenerateFortune = asyncHandler(async (req, res) => {
   fortune.status = FORTUNE_STATUS.PENDING;
   fortune.error_message = null;
   await fortune.save();
+
+  await recordAudit({
+    adminUserId: req.user.id,
+    action: 'FORTUNE_REGENERATE',
+    targetType: 'fortune',
+    targetId: fortune.id,
+  });
 
   const jobData = {
     fortuneId: fortune.id,
@@ -228,6 +326,9 @@ module.exports = {
   listUsers,
   getUser,
   adjustCredits,
+  updateUserStatus,
+  listPayments,
+  listAuditLogs,
   listFortunes,
   regenerateFortune,
   regenerateHoroscopes,

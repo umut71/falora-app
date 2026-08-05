@@ -21,4 +21,13 @@ const revenueQuerySchema = Joi.object({
   currency: Joi.string().length(3).uppercase().allow('', null),
 });
 
-module.exports = { adjustCreditsSchema, regenerateFortuneSchema, revenueQuerySchema };
+const updateUserStatusSchema = Joi.object({
+  is_active: Joi.boolean().required(),
+});
+
+module.exports = {
+  adjustCreditsSchema,
+  regenerateFortuneSchema,
+  revenueQuerySchema,
+  updateUserStatusSchema,
+};
