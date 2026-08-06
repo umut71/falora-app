@@ -13,6 +13,7 @@ export default function FortuneResultPage() {
   const { user } = useAuth();
   const [fortune, setFortune] = useState(null);
   const [error, setError] = useState('');
+  const [ttsLoading, setTtsLoading] = useState(false);
   const intervalRef = useRef(null);
 
   useEffect(() => {
@@ -35,11 +36,36 @@ export default function FortuneResultPage() {
   }, [id]);
 
   async function requestAudio() {
+    if (ttsLoading) return;
+    setTtsLoading(true);
     try {
       const res = await apiClient.post(`/fortunes/${id}/tts`);
       setFortune((prev) => ({ ...prev, tts_url: res.data.data.tts_url }));
     } catch (err) {
       setError(err.response?.data?.message || 'Ses oluşturulamadı');
+    } finally {
+      setTtsLoading(false);
+    }
+  }
+
+  async function handleShare() {
+    if (!fortune) return;
+    const text = `${fortune.final_text || ''}\n\nGörüntü: ${fortune.image_url || ''}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Kahve Falım', text, url: window.location.href });
+      } catch (e) {
+        console.warn('Share failed', e);
+      }
+    } else if (navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(text + '\n' + window.location.href);
+        alert('Fal metni panoya kopyalandı.');
+      } catch (e) {
+        alert('Paylaşma desteklenmiyor ve panoya kopyalama başarısız.');
+      }
+    } else {
+      alert('Tarayıcınız paylaşımı desteklemiyor.');
     }
   }
 
@@ -50,7 +76,10 @@ export default function FortuneResultPage() {
     <div className="max-w-2xl mx-auto mt-10 p-6">
       <AdBanner user={user} />
       <div className="bg-mystic-900/70 border border-gold-500/20 backdrop-blur rounded-xl shadow p-6">
-        <h1 className="text-2xl font-bold text-gold-300 mb-4">Kahve Falın</h1>
+        <div className="flex items-center justify-between mb-4">
+          <h1 className="text-2xl font-bold text-gold-300">Kahve Falın</h1>
+          <span className="inline-flex items-center rounded-full bg-gold-500/10 px-3 py-1 text-sm text-gold-200">{fortune.status}</span>
+        </div>
 
         {['PENDING', 'PROCESSING'].includes(fortune.status) && (
           <p className="text-gold-100/80">Falın hazırlanıyor... lütfen bekle ☕✨</p>
@@ -77,11 +106,18 @@ export default function FortuneResultPage() {
             <div className="mt-4 flex items-center gap-3">
               <button
                 onClick={requestAudio}
-                className="bg-gold-600 text-mystic-950 font-semibold px-4 py-2 rounded hover:bg-gold-500"
+                disabled={ttsLoading}
+                className={`bg-gold-600 text-mystic-950 font-semibold px-4 py-2 rounded ${ttsLoading ? 'opacity-60 cursor-not-allowed' : 'hover:bg-gold-500'}`}
               >
-                {fortune.tts_url ? 'Sesi Yeniden Oluştur' : 'Falımı Dinle'}
+                {ttsLoading ? 'Oluşturuluyor...' : fortune.tts_url ? 'Sesi Yeniden Oluştur' : 'Falımı Dinle'}
               </button>
               {fortune.tts_url && <audio controls src={fortune.tts_url} />}
+              <button
+                onClick={handleShare}
+                className="ml-2 inline-flex items-center gap-2 border border-gold-500/30 text-gold-100 px-3 py-2 rounded hover:bg-mystic-800"
+              >
+                Paylaş
+              </button>
             </div>
           </>
         )}

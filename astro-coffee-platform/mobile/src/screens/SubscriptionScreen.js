@@ -1,9 +1,39 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import apiClient from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import MysticBackground from '../components/MysticBackground';
+import BackButton from '../components/BackButton';
 import { colors, commonStyles } from '../theme';
+
+const TIER_TR = {
+  STARTER: 'Başlangıç',
+  PREMIUM: 'Avantajlı',
+  VIP: 'Premium',
+};
+
+const PLAN_FEATURES = {
+  STARTER: '5 Fal Hakkı',
+  PREMIUM: '15 Fal Hakkı',
+  VIP: '30 Fal Hakkı + Aylık Yıldız Haritası',
+};
+
+const TIER_PRICE_TL = {
+  STARTER: '₺99',
+  PREMIUM: '₺149',
+  VIP: '₺299',
+};
+
+const POPULAR_TIER = 'PREMIUM';
+
+function formatPlanFeatures(tier) {
+  return PLAN_FEATURES[tier] || 'Sınırsız olmayan paket';
+}
+
+function formatPrice(tier, fallback) {
+  return TIER_PRICE_TL[tier] || fallback;
+}
 
 export default function SubscriptionScreen() {
   const { user, setUser } = useAuth();
@@ -34,6 +64,7 @@ export default function SubscriptionScreen() {
     return (
       <View style={styles.container}>
         <MysticBackground />
+        <BackButton />
         <ActivityIndicator color={colors.gold} style={{ marginTop: 40, zIndex: 1 }} />
       </View>
     );
@@ -42,18 +73,36 @@ export default function SubscriptionScreen() {
   return (
     <View style={styles.container}>
       <MysticBackground />
-      <Text style={styles.title}>Planını Seç</Text>
+      <BackButton />
+      <LinearGradient
+        colors={['#210c3e', '#12052b', '#05000b']}
+        start={[0, 0]}
+        end={[1, 1]}
+        style={styles.headerBanner}
+      >
+        <Text style={styles.title}>Planını Seç</Text>
+      </LinearGradient>
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {plans.map((plan) => (
-        <View key={plan.tier} style={styles.card}>
-          <Text style={styles.tier}>{plan.tier}</Text>
+        <LinearGradient
+          key={plan.tier}
+          colors={['#210c3e', '#12052b', '#05000b']}
+          start={[0, 0]}
+          end={[1, 1]}
+          style={styles.card}
+        >
+          <View style={styles.cardHeader}>
+            <Text style={styles.tier}>{TIER_TR[plan.tier] || plan.tier}</Text>
+            {plan.tier === POPULAR_TIER && (
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>En Popüler</Text>
+              </View>
+            )}
+          </View>
           <Text style={styles.price}>
-            {plan.pricing.totalPrice} {plan.pricing.currency}/ay
+            {formatPrice(plan.tier, `${plan.pricing.totalPrice} ${plan.pricing.currency}`)}/ay
           </Text>
-          <Text style={styles.desc}>
-            {plan.credits === -1 ? '100 Fal' : plan.credits} fal ·{' '}
-            {plan.questions === -1 ? '100 Fal' : plan.questions} soru
-          </Text>
+          <Text style={styles.desc}>{formatPlanFeatures(plan.tier)}</Text>
           <TouchableOpacity
             style={styles.button}
             disabled={purchasing === plan.tier || user?.subscription_tier === plan.tier}
@@ -67,24 +116,39 @@ export default function SubscriptionScreen() {
                 : 'Abone Ol'}
             </Text>
           </TouchableOpacity>
-        </View>
+        </LinearGradient>
       ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, backgroundColor: colors.bgDeep },
-  title: { ...commonStyles.title, fontSize: 22, marginBottom: 20, zIndex: 1 },
-  card: {
-    backgroundColor: colors.bgPurple,
+  container: { flex: 1, padding: 24, paddingTop: 50, backgroundColor: colors.bgDeep },
+  headerBanner: {
+    borderRadius: 18,
+    padding: 18,
+    marginBottom: 20,
     borderWidth: 1,
     borderColor: colors.goldBorder,
-    borderRadius: 12,
-    padding: 16,
+    overflow: 'hidden',
+  },
+  title: { ...commonStyles.title, fontSize: 22, marginBottom: 0, zIndex: 1, textAlign: 'center' },
+  card: {
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: colors.goldBorder,
+    padding: 18,
     marginBottom: 16,
     zIndex: 1,
   },
+  cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
+  badge: {
+    backgroundColor: '#ffb347',
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderRadius: 999,
+  },
+  badgeText: { color: colors.bgDeep, fontSize: 11, fontWeight: '700' },
   tier: { fontSize: 18, fontWeight: 'bold', color: colors.gold },
   price: { fontSize: 24, fontWeight: 'bold', marginVertical: 8, color: colors.white },
   desc: { color: colors.whiteDim, marginBottom: 12 },

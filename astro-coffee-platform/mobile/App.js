@@ -13,6 +13,10 @@ import FortuneResultScreen from './src/screens/FortuneResultScreen';
 import SubscriptionScreen from './src/screens/SubscriptionScreen';
 import StarMapScreen from './src/screens/StarMapScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
+import ProfileScreen from './src/screens/ProfileScreen';
+import HistoryScreen from './src/screens/HistoryScreen';
+import FortuneHistoryDetailScreen from './src/screens/FortuneHistoryDetailScreen';
+import StarMapResultScreen from './src/screens/StarMapResultScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -28,21 +32,25 @@ function RootNavigator() {
   }
 
   return (
-    <Stack.Navigator>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
       {user ? (
         <>
-          <Stack.Screen name="Home" component={HomeScreen} options={{ title: 'FALORA' }} />
-          <Stack.Screen name="Horoscope" component={HoroscopeScreen} options={{ title: 'Günlük Burç Yorumu' }} />
-          <Stack.Screen name="Upload" component={UploadFortuneScreen} options={{ title: 'Kahve Falı Analizi' }} />
-          <Stack.Screen name="FortuneResult" component={FortuneResultScreen} options={{ title: 'Kahve Falın' }} />
-          <Stack.Screen name="Subscription" component={SubscriptionScreen} options={{ title: 'Abonelik' }} />
-          <Stack.Screen name="StarMap" component={StarMapScreen} options={{ title: 'Yıldız Haritası' }} />
-          <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: 'Ayarlar' }} />
+          <Stack.Screen name="Home" component={HomeScreen} />
+          <Stack.Screen name="Horoscope" component={HoroscopeScreen} />
+          <Stack.Screen name="Upload" component={UploadFortuneScreen} />
+          <Stack.Screen name="FortuneResult" component={FortuneResultScreen} />
+          <Stack.Screen name="Subscription" component={SubscriptionScreen} />
+          <Stack.Screen name="StarMap" component={StarMapScreen} />
+          <Stack.Screen name="Profile" component={ProfileScreen} />
+          <Stack.Screen name="History" component={HistoryScreen} />
+          <Stack.Screen name="FortuneHistoryDetail" component={FortuneHistoryDetailScreen} />
+          <Stack.Screen name="StarMapResult" component={StarMapResultScreen} />
+          <Stack.Screen name="Settings" component={SettingsScreen} />
         </>
       ) : (
         <>
-          <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
-          <Stack.Screen name="Signup" component={SignupScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen name="Signup" component={SignupScreen} />
         </>
       )}
     </Stack.Navigator>
@@ -52,7 +60,7 @@ function RootNavigator() {
 export default function App() {
   return (
     <AuthProvider>
-      <StatusBar style="light" />
+      <StatusBar style="light" hidden />
       <NavigationContainer>
         <RootNavigator />
       </NavigationContainer>

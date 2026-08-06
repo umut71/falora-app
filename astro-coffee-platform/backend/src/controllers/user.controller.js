@@ -22,7 +22,20 @@ const getMe = asyncHandler(async (req, res) => {
 // PUT /api/users/me — profil güncelleme. Yalnızca beyaz-listedeki alanlar
 // güncellenebilir; e-posta, şifre, kredi, abonelik gibi hassas alanlar bu
 // endpoint üzerinden değiştirilemez.
-const UPDATABLE_FIELDS = ['display_name', 'avatar_url', 'bio', 'timezone', 'language', 'country'];
+const UPDATABLE_FIELDS = [
+  'first_name',
+  'last_name',
+  'display_name',
+  'avatar_url',
+  'bio',
+  'timezone',
+  'language',
+  'country',
+  'birth_date',
+  'birth_time',
+  'birth_time_known',
+  'birth_place',
+];
 
 const updateMe = asyncHandler(async (req, res) => {
   const user = req.user;
@@ -101,6 +114,54 @@ const getMyTransactions = asyncHandler(async (req, res) => {
   });
 });
 
+// GET /api/users/me/history — kullanıcının geçmiş kahve falı ve yıldız haritası
+// kayıtları. Hem falları hem yıldız haritalarını tek cevapta döndürür.
+const getMyHistory = asyncHandler(async (req, res) => {
+  const [fortunes, starCharts] = await Promise.all([
+    Fortune.findAll({
+      where: { user_id: req.user.id },
+      order: [['created_at', 'DESC']],
+      limit: 50,
+    }),
+    StarChart.findAll({
+      where: { user_id: req.user.id },
+      order: [['created_at', 'DESC']],
+      limit: 50,
+    }),
+  ]);
+
+  const history = [
+    ...fortunes.map((fortune) => ({
+      id: fortune.id,
+      type: 'fortune',
+      created_at: fortune.created_at,
+      status: fortune.status,
+      preview_text: fortune.final_text || fortune.draft_text || '',
+      data: fortune,
+      summary: {
+        credits_used: fortune.credits_used ?? (fortune.credit_charged ? 1 : 0),
+        questions_used: fortune.questions_used ?? null,
+        image_url: fortune.image_url || null,
+      },
+    })),
+    ...starCharts.map((chart) => ({
+      id: chart.id,
+      type: 'star_chart',
+      created_at: chart.created_at,
+      status: chart.status,
+      preview_text: chart.interpretation_text || '',
+      data: chart,
+      summary: {
+        subject_name: chart.subject_name || null,
+        birth_date: chart.birth_date || null,
+        birth_place: chart.birth_place || null,
+      },
+    })),
+  ].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+  res.json({ success: true, data: { history } });
+});
+
 // DELETE /api/users/me — Google Play Store'un hesap silme zorunluluğu gereği,
 // kullanıcının tüm verilerini (fallar, yıldız haritaları, abonelikler, kredi
 // hareketleri, ödeme kayıtları ve profil) tek bir veritabanı işlemi içinde
@@ -132,4 +193,4 @@ const deleteMe = asyncHandler(async (req, res) => {
   });
 });
 
-module.exports = { getMe, updateMe, getMyCredits, getMyTransactions, deleteMe };
+module.exports = { getMe, updateMe, getMyCredits, getMyTransactions, getMyHistory, deleteMe };

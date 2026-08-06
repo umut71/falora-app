@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Astro & Coffee Fortune",
-    "slug": "astro-coffee-fortune",
+    "name": "FALORA",
+    "slug": "falora",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -13,22 +13,36 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.astrocoffee.app"
+      "bundleIdentifier": "com.falora.astro.premium"
     },
     "android": {
-      "package": "com.astrocoffee.app",
+      "package": "com.falora.astro.premium",
+      "versionCode": 2,
       "permissions": [
-        "CAMERA",
-        "READ_EXTERNAL_STORAGE"
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
       ]
     },
     "extra": {
-      "apiBaseUrl": "https://astro-coffee-backend.onrender.com/api"
+      "apiBaseUrl": "https://astro-coffee-backend.onrender.com/api",
+      "eas": {
+        "projectId": "6ee5eaed-fed3-4f0c-b28c-0ad5ab917f8e"
+      }
     },
     "plugins": [
       "expo-audio",
       "expo-asset",
-      "expo-localization"
-    ]
+      "expo-localization",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Kahve fincanı fotoğraflarınızı seçebilmek için galerinize erişim gerekir.",
+          "cameraPermission": "Kahve fincanı fotoğrafı çekebilmek için kameranıza erişim gerekir."
+        }
+      ]
+    ],
+    "owner": "umut71"
   }
 }

@@ -7,6 +7,8 @@ import { detectDefaultLocale } from '../i18n/languages';
 
 export default function SignupScreen({ navigation }) {
   const { signup } = useAuth();
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -23,7 +25,15 @@ export default function SignupScreen({ navigation }) {
       // cihaz diline bakmaksızın 'tr' olarak sabitliyoruz. Ülke tespiti sadece
       // ödeme yönlendirmesi gibi yardımcı amaçlarla kullanılmaya devam eder.
       const { country } = detectDefaultLocale();
-      await signup({ email, password, display_name: displayName, language: 'tr', country });
+      await signup({
+      email,
+      password,
+      display_name: displayName,
+      first_name: firstName,
+      last_name: lastName,
+      language: 'tr',
+      country,
+    });
     } catch (err) {
       console.error('SIGNUP ERROR:', err.message, err.code, err.response?.status, err.response?.data);
       setError(
@@ -41,6 +51,20 @@ export default function SignupScreen({ navigation }) {
       <Text style={styles.title}>Hesap Oluştur</Text>
       <Text style={styles.subtitle}>Geleceğin gizemlerini keşfetmeye hazır mısın?</Text>
       {error ? <Text style={styles.error}>{error}</Text> : null}
+      <TextInput
+        style={styles.input}
+        placeholder="Ad"
+        placeholderTextColor={colors.whiteDim}
+        value={firstName}
+        onChangeText={setFirstName}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Soyad"
+        placeholderTextColor={colors.whiteDim}
+        value={lastName}
+        onChangeText={setLastName}
+      />
       <TextInput
         style={styles.input}
         placeholder="Görünen ad"

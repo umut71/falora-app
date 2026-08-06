@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import apiClient from '../api/client';
 
 const SIGN_TR = {
@@ -8,6 +9,7 @@ const SIGN_TR = {
 };
 
 export default function StarMapPage() {
+  const navigate = useNavigate();
   const [subjectName, setSubjectName] = useState('');
   const [relation, setRelation] = useState('SELF');
   const [birthDate, setBirthDate] = useState('');
@@ -36,8 +38,9 @@ export default function StarMapPage() {
         birth_time: timeUnknown ? '12:00' : birthTime,
         birth_time_known: !timeUnknown,
         birth_place: birthPlace,
+          language: 'tr',
       });
-      setResult(res.data.data.star_chart);
+        navigate(`/star-map/${res.data.data.star_chart.id}`);
     } catch (err) {
       const data = err.response?.data;
       const detailMsg = Array.isArray(data?.details) ? data.details.join(' ') : '';

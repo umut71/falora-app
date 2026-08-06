@@ -3,6 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, Image, StyleSheet, Alert } fro
 import * as ImagePicker from 'expo-image-picker';
 import apiClient from '../api/client';
 import MysticBackground from '../components/MysticBackground';
+import BackButton from '../components/BackButton';
 import { colors, commonStyles } from '../theme';
 
 export default function UploadFortuneScreen({ navigation }) {
@@ -58,6 +59,7 @@ export default function UploadFortuneScreen({ navigation }) {
   return (
     <View style={styles.container}>
       <MysticBackground />
+      <BackButton />
       <Text style={styles.title}>Kahve Fincanını Yükle</Text>
       <TouchableOpacity style={styles.pickButton} onPress={pickImage}>
         <Text style={styles.pickButtonText}>{image ? 'Fotoğrafı Değiştir' : 'Fotoğraf Seç'}</Text>
@@ -79,7 +81,7 @@ export default function UploadFortuneScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, backgroundColor: colors.bgDeep },
+  container: { flex: 1, padding: 24, paddingTop: 50, backgroundColor: colors.bgDeep },
   title: { ...commonStyles.title, fontSize: 22, marginBottom: 20, zIndex: 1 },
   pickButton: {
     backgroundColor: colors.bgPurpleLight,

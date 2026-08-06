@@ -12,7 +12,7 @@ export default function ProfilePage() {
   const { user, setUser, logout } = useAuth();
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({ display_name: '', bio: '', timezone: '' });
+  const [form, setForm] = useState({ display_name: '', first_name: '', last_name: '', avatar_url: '', language: '', country: '', bio: '', timezone: '', birth_date: '', birth_time: '', birth_time_known: true, birth_place: '' });
   const [profileMsg, setProfileMsg] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -27,9 +27,18 @@ export default function ProfilePage() {
   useEffect(() => {
     if (user) {
       setForm({
+        first_name: user.first_name || '',
+        last_name: user.last_name || '',
         display_name: user.display_name || '',
+        avatar_url: user.avatar_url || '',
+        language: user.language || '',
+        country: user.country || '',
         bio: user.bio || '',
         timezone: user.timezone || '',
+        birth_date: user.birth_date || '',
+        birth_time: user.birth_time || '',
+        birth_time_known: user.birth_time_known !== undefined ? user.birth_time_known : true,
+        birth_place: user.birth_place || '',
       });
     }
   }, [user]);
@@ -100,11 +109,93 @@ export default function ProfilePage() {
         {profileMsg && <p className="text-gold-300 mb-3">{profileMsg}</p>}
         <form onSubmit={handleSaveProfile} className="space-y-3">
           <label className="block text-sm">
+            Ad
+            <input
+              value={form.first_name}
+              onChange={(e) => setForm({ ...form, first_name: e.target.value })}
+              maxLength={80}
+              className="mt-1 w-full border border-gold-500/30 bg-mystic-950/60 text-gold-100 rounded px-3 py-2"
+            />
+          </label>
+          <label className="block text-sm">
+            Soyad
+            <input
+              value={form.last_name}
+              onChange={(e) => setForm({ ...form, last_name: e.target.value })}
+              maxLength={80}
+              className="mt-1 w-full border border-gold-500/30 bg-mystic-950/60 text-gold-100 rounded px-3 py-2"
+            />
+          </label>
+          <label className="block text-sm">
             Görünen Ad
             <input
               value={form.display_name}
               onChange={(e) => setForm({ ...form, display_name: e.target.value })}
               maxLength={120}
+              className="mt-1 w-full border border-gold-500/30 bg-mystic-950/60 text-gold-100 rounded px-3 py-2"
+            />
+          </label>
+          <label className="block text-sm">
+            Profil Fotoğrafı URL
+            <input
+              value={form.avatar_url}
+              onChange={(e) => setForm({ ...form, avatar_url: e.target.value })}
+              maxLength={500}
+              className="mt-1 w-full border border-gold-500/30 bg-mystic-950/60 text-gold-100 rounded px-3 py-2"
+            />
+          </label>
+          <label className="block text-sm">
+            Dil Kodu
+            <input
+              value={form.language}
+              onChange={(e) => setForm({ ...form, language: e.target.value })}
+              maxLength={5}
+              placeholder="tr"
+              className="mt-1 w-full border border-gold-500/30 bg-mystic-950/60 text-gold-100 rounded px-3 py-2"
+            />
+          </label>
+          <label className="block text-sm">
+            Ülke Kodu
+            <input
+              value={form.country}
+              onChange={(e) => setForm({ ...form, country: e.target.value.toUpperCase() })}
+              maxLength={2}
+              placeholder="TR"
+              className="mt-1 w-full border border-gold-500/30 bg-mystic-950/60 text-gold-100 rounded px-3 py-2"
+            />
+          </label>
+          <label className="block text-sm">
+            Doğum Tarihi
+            <input
+              value={form.birth_date}
+              onChange={(e) => setForm({ ...form, birth_date: e.target.value })}
+              placeholder="YYYY-AA-GG"
+              className="mt-1 w-full border border-gold-500/30 bg-mystic-950/60 text-gold-100 rounded px-3 py-2"
+            />
+          </label>
+          <label className="block text-sm">
+            Doğum Saati
+            <input
+              value={form.birth_time}
+              onChange={(e) => setForm({ ...form, birth_time: e.target.value })}
+              placeholder="SS:DD"
+              className="mt-1 w-full border border-gold-500/30 bg-mystic-950/60 text-gold-100 rounded px-3 py-2"
+            />
+          </label>
+          <label className="flex items-center gap-3 text-sm">
+            <input
+              type="checkbox"
+              checked={form.birth_time_known}
+              onChange={(e) => setForm({ ...form, birth_time_known: e.target.checked })}
+              className="h-4 w-4 rounded border-gold-500 text-gold-600 focus:ring-gold-500"
+            />
+            Doğum saatini biliyorum
+          </label>
+          <label className="block text-sm">
+            Doğum Yeri
+            <input
+              value={form.birth_place}
+              onChange={(e) => setForm({ ...form, birth_place: e.target.value })}
               className="mt-1 w-full border border-gold-500/30 bg-mystic-950/60 text-gold-100 rounded px-3 py-2"
             />
           </label>

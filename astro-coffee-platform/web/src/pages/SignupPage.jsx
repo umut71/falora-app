@@ -6,7 +6,7 @@ import { LANGUAGE_OPTIONS, detectDefaultLocale } from '../i18n/languages';
 export default function SignupPage() {
   const { signup } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState(() => ({ email: '', password: '', display_name: '', ...detectDefaultLocale() }));
+  const [form, setForm] = useState(() => ({ first_name: '', last_name: '', email: '', password: '', display_name: '', ...detectDefaultLocale() }));
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -34,6 +34,18 @@ export default function SignupPage() {
       <p className="text-gold-200/80 italic mb-6">Geleceğin gizemlerini keşfetmeye hazır mısın?</p>
       {error && <p className="text-red-400 mb-4">{error}</p>}
       <form onSubmit={handleSubmit} className="space-y-4 text-left">
+        <input
+          placeholder="Ad"
+          value={form.first_name}
+          onChange={(e) => update('first_name', e.target.value)}
+          className="w-full bg-transparent border-b-2 border-gold-500/40 text-gold-100 placeholder-gold-200/40 px-1 py-2 focus:outline-none focus:border-gold-300"
+        />
+        <input
+          placeholder="Soyad"
+          value={form.last_name}
+          onChange={(e) => update('last_name', e.target.value)}
+          className="w-full bg-transparent border-b-2 border-gold-500/40 text-gold-100 placeholder-gold-200/40 px-1 py-2 focus:outline-none focus:border-gold-300"
+        />
         <input
           placeholder="Görünen ad"
           value={form.display_name}

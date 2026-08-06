@@ -4,7 +4,7 @@ import { createAudioPlayer } from 'expo-audio';
 import apiClient from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import MysticBackground from '../components/MysticBackground';
-import AdBanner from '../components/AdBanner';
+import BackButton from '../components/BackButton';
 import { colors, commonStyles } from '../theme';
 
 const TERMINAL_STATES = ['COMPLETED', 'FAILED', 'REJECTED_NSFW'];
@@ -20,7 +20,7 @@ export default function FortuneResultScreen({ route }) {
   useEffect(() => {
     async function poll() {
       try {
-        const res = await apiClient.get(`/fortunes/${fortuneId}`);
+        const res = await apiClient.get(`/fortunes/${fortuneId}`, { params: { language: 'tr' } });
         setFortune(res.data.data.fortune);
         if (TERMINAL_STATES.includes(res.data.data.fortune.status)) {
           clearInterval(intervalRef.current);
@@ -46,7 +46,7 @@ export default function FortuneResultScreen({ route }) {
 
   async function requestAudio() {
     try {
-      const res = await apiClient.post(`/fortunes/${fortuneId}/tts`);
+      const res = await apiClient.post(`/fortunes/${fortuneId}/tts`, { language: 'tr' });
       setFortune((prev) => ({ ...prev, tts_url: res.data.data.tts_url }));
       playAudio(res.data.data.tts_url);
     } catch (err) {
@@ -58,6 +58,7 @@ export default function FortuneResultScreen({ route }) {
     return (
       <View style={styles.container}>
         <MysticBackground />
+        <BackButton />
         <Text style={styles.error}>{error}</Text>
       </View>
     );
@@ -74,7 +75,7 @@ export default function FortuneResultScreen({ route }) {
   return (
     <ScrollView style={styles.container}>
       <MysticBackground />
-      <AdBanner user={user} />
+      <BackButton />
       <Text style={styles.title}>Kahve Falın</Text>
 
       {['PENDING', 'PROCESSING'].includes(fortune.status) && (
@@ -110,7 +111,7 @@ export default function FortuneResultScreen({ route }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, backgroundColor: colors.bgDeep },
+  container: { flex: 1, padding: 24, paddingTop: 50, backgroundColor: colors.bgDeep },
   title: { ...commonStyles.title, fontSize: 22, marginBottom: 16, zIndex: 1 },
   pending: { color: colors.goldSoft, fontSize: 16, zIndex: 1 },
   error: { color: colors.danger, marginTop: 40, textAlign: 'center', zIndex: 1 },

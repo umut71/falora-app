@@ -18,9 +18,23 @@ function issueTokens(user) {
 }
 
 const signup = asyncHandler(async (req, res) => {
-  const { email, password, display_name, device_id } = req.body;
-  const language = req.body.language || req.locale?.language || 'en';
-  const country = req.body.country || req.locale?.country || 'US';
+  const {
+    email,
+    password,
+    display_name,
+    first_name,
+    last_name,
+    avatar_url,
+    language,
+    country,
+    birth_date,
+    birth_time,
+    birth_time_known,
+    birth_place,
+    device_id,
+  } = req.body;
+  const resolvedLanguage = language || req.locale?.language || 'en';
+  const resolvedCountry = country || req.locale?.country || 'US';
 
   const existing = await User.findOne({ where: { email } });
   if (existing) {
@@ -34,10 +48,17 @@ const signup = asyncHandler(async (req, res) => {
     email,
     password_hash,
     display_name,
-    language,
-    country,
+    first_name,
+    last_name,
+    avatar_url,
+    language: resolvedLanguage,
+    country: resolvedCountry,
     currency: 'USD',
     device_id,
+    birth_date: birth_date || null,
+    birth_time: birth_time || null,
+    birth_time_known: birth_time_known !== undefined ? birth_time_known : true,
+    birth_place: birth_place || null,
     subscription_tier: 'FREE',
     remaining_credits: tierConfig.credits,
     remaining_questions: tierConfig.questions,
@@ -47,7 +68,7 @@ const signup = asyncHandler(async (req, res) => {
 
   res.status(201).json({
     success: true,
-    message: t(language, 'auth.signup_success'),
+    message: t(resolvedLanguage, 'auth.signup_success'),
     data: { user: user.toSafeJSON(), ...tokens },
   });
 });

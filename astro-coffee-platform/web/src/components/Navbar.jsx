@@ -22,6 +22,7 @@ export default function Navbar() {
         <Link to="/star-map" className="hover:text-gold-400">Yıldız Haritası</Link>
         <Link to="/subscription" className="hover:text-gold-400">Planlar</Link>
         {user && <Link to="/profile" className="hover:text-gold-400">Profilim</Link>}
+        {user && <Link to="/history" className="hover:text-gold-400">Geçmiş</Link>}
         {user && (
           <Link
             to="/profile"

@@ -17,6 +17,7 @@ router.put('/me', validate(updateProfileSchema), userController.updateMe);
 // Cüzdan: kredi bakiyesi + kredi hareketi geçmişi ve ödeme geçmişi
 router.get('/me/credits', userController.getMyCredits);
 router.get('/me/transactions', userController.getMyTransactions);
+router.get('/me/history', userController.getMyHistory);
 
 // Hesap silme (Google Play Console zorunluluğu): kullanıcı kendi hesabını
 // ve tüm verilerini kalıcı olarak silebilmelidir. Şifre + yazılı onay ister.

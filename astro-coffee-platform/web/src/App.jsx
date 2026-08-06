@@ -13,6 +13,8 @@ import FortuneResultPage from './pages/FortuneResultPage';
 import SubscriptionPage from './pages/SubscriptionPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import StarMapPage from './pages/StarMapPage';
+import StarMapResultPage from './pages/StarMapResultPage';
+import HistoryPage from './pages/HistoryPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
 import ContactPage from './pages/ContactPage';
@@ -34,6 +36,11 @@ export default function App() {
             <Route path="/signup" element={<SignupPage />} />
             <Route path="/horoscope" element={<HoroscopePage />} />
             <Route path="/star-map" element={<StarMapPage />} />
+            <Route path="/star-map/:id" element={
+              <ProtectedRoute>
+                <StarMapResultPage />
+              </ProtectedRoute>
+            } />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/sales-agreement" element={<SalesAgreementPage />} />
@@ -61,6 +68,14 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <ProfilePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/history"
+              element={
+                <ProtectedRoute>
+                  <HistoryPage />
                 </ProtectedRoute>
               }
             />

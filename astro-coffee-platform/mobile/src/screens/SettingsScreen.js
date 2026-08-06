@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  SafeAreaView,
   View,
   Text,
   TouchableOpacity,
@@ -8,10 +9,12 @@ import {
   ActivityIndicator,
   TextInput,
   ScrollView,
+  Linking,
 } from 'react-native';
 import apiClient from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import MysticBackground from '../components/MysticBackground';
+import BackButton from '../components/BackButton';
 import { colors, commonStyles } from '../theme';
 
 // Ayarlar ekranı — profil düzenleme, cüzdan (kredi bakiyesi + işlem geçmişi)
@@ -49,7 +52,7 @@ export default function SettingsScreen() {
     }
   }
 
-  async function handleDeleteAccount() {
+  function confirmDeleteAccount() {
     if (deleteConfirmation !== 'HESABIMI SIL') {
       Alert.alert('Onay Gerekli', 'Lütfen büyük harflerle "HESABIMI SIL" yazın.');
       return;
@@ -58,6 +61,17 @@ export default function SettingsScreen() {
       Alert.alert('Şifre Gerekli', 'Hesabınızı silmek için şifrenizi girin.');
       return;
     }
+    Alert.alert(
+      'Hesabınızı Silmek İstediğinize Emin misiniz?',
+      'Bu işlem geri alınamaz. Tüm fallarınız, haritalarınız ve kredileriniz kalıcı olarak silinecektir.',
+      [
+        { text: 'İptal', style: 'cancel' },
+        { text: 'Sil', style: 'destructive', onPress: handleDeleteAccount },
+      ]
+    );
+  }
+
+  async function handleDeleteAccount() {
     setDeleting(true);
     try {
       await apiClient.delete('/users/me', {
@@ -79,9 +93,11 @@ export default function SettingsScreen() {
   }
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
-      <MysticBackground />
-      <Text style={styles.title}>Ayarlar</Text>
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
+        <MysticBackground />
+        <BackButton />
+        <Text style={styles.title}>Ayarlar</Text>
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Profil</Text>
@@ -146,6 +162,12 @@ export default function SettingsScreen() {
         <Text style={styles.infoLine}>
           Soru ve talepleriniz için: berkyurekumut@gmail.com
         </Text>
+        <TouchableOpacity
+          style={styles.webLinkButton}
+          onPress={() => Linking.openURL('https://www.falora.com.tr')}
+        >
+          <Text style={styles.webLinkText}>🌐 www.falora.com.tr</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={[styles.section, styles.dangerSection]}>
@@ -180,7 +202,7 @@ export default function SettingsScreen() {
             />
             <TouchableOpacity
               style={[styles.deleteButton, deleteConfirmation !== 'HESABIMI SIL' && { opacity: 0.5 }]}
-              onPress={handleDeleteAccount}
+              onPress={confirmDeleteAccount}
               disabled={deleting || deleteConfirmation !== 'HESABIMI SIL'}
             >
               {deleting ? (
@@ -203,12 +225,14 @@ export default function SettingsScreen() {
         )}
       </View>
     </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, backgroundColor: colors.bgDeep },
-  title: { ...commonStyles.title, fontSize: 22, marginTop: 20, marginBottom: 24, zIndex: 1 },
+  safeArea: { flex: 1, backgroundColor: colors.bgDeep },
+  container: { flex: 1, padding: 24, paddingTop: 20, backgroundColor: colors.bgDeep },
+  title: { ...commonStyles.title, fontSize: 22, marginBottom: 24, zIndex: 1 },
   section: {
     backgroundColor: colors.bgPurple,
     borderWidth: 1,
@@ -277,4 +301,15 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   cancelButtonText: { color: colors.gold, fontWeight: '600', fontSize: 14 },
+  webLinkButton: {
+    borderWidth: 1,
+    borderColor: colors.goldBorder,
+    borderRadius: 10,
+    padding: 12,
+    alignItems: 'center',
+    marginTop: 10,
+    backgroundColor: 'rgba(255,215,0,0.08)',
+  },
+  webLinkText: { color: colors.gold, fontWeight: '600', fontSize: 14 },
+  safeArea: { flex: 1, backgroundColor: colors.bgDeep },
 });

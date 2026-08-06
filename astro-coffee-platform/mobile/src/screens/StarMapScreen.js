@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import apiClient from '../api/client';
 import MysticBackground from '../components/MysticBackground';
+import BackButton from '../components/BackButton';
 import { colors, commonStyles } from '../theme';
 
 const SIGN_TR = {
@@ -50,7 +51,7 @@ function normalizeBirthTime(input) {
   return `${h}:${m}`;
 }
 
-export default function StarMapScreen() {
+export default function StarMapScreen({ navigation }) {
   const [subjectName, setSubjectName] = useState('');
   const [relation, setRelation] = useState('SELF');
   const [birthDate, setBirthDate] = useState('');
@@ -94,7 +95,7 @@ export default function StarMapScreen() {
         // üretilsin diye burada açıkça belirtiyoruz.
         language: 'tr',
       });
-      setResult(res.data.data.star_chart);
+        navigation.navigate('StarMapResult', { starMapId: res.data.data.star_chart.id });
     } catch (err) {
       const data = err.response?.data;
       const detailMsg = Array.isArray(data?.details) ? data.details.join(' ') : '';
@@ -109,6 +110,7 @@ export default function StarMapScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 60 }}>
       <MysticBackground />
+      <BackButton />
       <Text style={styles.title}>Yıldız Haritası</Text>
       <Text style={styles.subtitle}>
         Doğum tarihi, saati ve yerine göre gerçek gezegen konumlarınla kişisel bir harita çıkar.
@@ -187,7 +189,7 @@ export default function StarMapScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, paddingTop: 60, backgroundColor: colors.bgDeep },
+  container: { flex: 1, padding: 24, paddingTop: 50, backgroundColor: colors.bgDeep },
   title: { ...commonStyles.title, fontSize: 24, marginBottom: 8, zIndex: 1 },
   subtitle: { ...commonStyles.body, marginBottom: 20, zIndex: 1 },
   relationRow: { flexDirection: 'row', marginBottom: 16, zIndex: 1 },

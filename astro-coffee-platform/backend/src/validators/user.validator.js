@@ -7,12 +7,18 @@ const { SUPPORTED_LANGUAGES } = require('../utils/languageMap');
 // gönderilen alanlar güncellenir. E-posta/şifre/kredi gibi hassas alanlar
 // bu endpoint üzerinden ASLA değiştirilemez.
 const updateProfileSchema = Joi.object({
+  first_name: Joi.string().max(80).allow('', null),
+  last_name: Joi.string().max(80).allow('', null),
   display_name: Joi.string().max(120).allow('', null),
   avatar_url: Joi.string().uri().max(500).allow('', null),
   bio: Joi.string().max(500).allow('', null),
   timezone: Joi.string().max(64).allow('', null),
   language: Joi.string().valid(...SUPPORTED_LANGUAGES),
   country: Joi.string().length(2).uppercase(),
+  birth_date: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).allow('', null),
+  birth_time: Joi.string().pattern(/^\d{2}:\d{2}$/).allow('', null),
+  birth_time_known: Joi.boolean(),
+  birth_place: Joi.string().max(200).allow('', null),
 }).min(1);
 
 // DELETE /api/users/me — hesap silme onayı. Kullanıcının mevcut şifresini
