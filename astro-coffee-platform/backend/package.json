@@ -35,7 +35,7 @@
     "node-cron": "^4.6.0",
     "pg": "^8.11.5",
     "pg-hstore": "^2.3.4",
-    "sequelize": "^3.30.0",
+    "sequelize": "^6.37.8",
     "stripe": "^17.7.0",
     "winston": "^3.13.0"
   },
